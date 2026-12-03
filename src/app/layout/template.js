@@ -1,7 +1,8 @@
 import { html, nothing } from "@inglorious/web"
 
-import { forLocale, localize, otherLocale } from "../../common/i18n.js"
-import page from "../../styles/page.module.css"
+import { forLocale, localize, otherLocale } from "@/common/i18n.js"
+import page from "@/styles/page.module.css"
+
 import styles from "./style.module.css"
 
 const LOGO_SIZE = 32
@@ -144,7 +145,7 @@ export const template = {
         <p>INGLORIOUS CODERZ SRL</p>
         <p>Corso Traiano 3, 10135 Torino TO, Italy</p>
         <p>VAT Code IT12862900011</p>
-        <p>SdI ROINDUX</p>
+        <p>SdI Code 10ZKECO</p>
         <p>
           PEC
           <a href="mailto:ingloriouscoderz@legalmail.it"

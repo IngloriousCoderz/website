@@ -1,10 +1,11 @@
 import { Card } from "@inglorious/ui"
 import { html } from "@inglorious/web"
 
-import { Layout } from "../../app/layout/index.js"
-import { forLocale, formatDate, localize, pageMeta } from "../../common/i18n.js"
-import { listPosts, TOPICS } from "../../common/posts.js"
-import page from "../../styles/page.module.css"
+import { Layout } from "@/app/layout/index.js"
+import { forLocale, formatDate, localize, pageMeta } from "@/common/i18n.js"
+import { listPosts, TOPICS } from "@/common/posts.js"
+import page from "@/styles/page.module.css"
+
 import styles from "./style.module.css"
 
 const PATH = "/blog"

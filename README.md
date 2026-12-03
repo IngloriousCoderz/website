@@ -4,9 +4,9 @@ The source of [ingloriouscoderz.it](https://ingloriouscoderz.it): company pages,
 
 It is a static site built with the Inglorious Forge stack:
 
-- [`@inglorious/ssx`](https://inglorious.dev) renders every page to HTML at build time and hydrates it in the browser.
-- [`@inglorious/web`](https://inglorious.dev) and [`@inglorious/store`](https://inglorious.dev) provide the templates (lit-html) and the entity store.
-- [`@inglorious/ui`](https://inglorious.dev/ui/) provides the components (Card, Badge, Button, Select, Switch…) with its `inglorious` theme. `src/styles/theme.css` tunes the theme to the site's neon palette, and `plugins/vite-plugin-no-remote-fonts.js` drops the theme's Google Fonts import: the fonts are self-hosted.
+- [`@inglorious/ssx`](https://inglorious.dev/ssx/) renders every page to HTML at build time and hydrates it in the browser.
+- [`@inglorious/web`](https://inglorious.dev/web/) and [`@inglorious/store`](https://inglorious.dev/store/) provide the templates (lit-html) and the entity store.
+- [`@inglorious/ui`](https://inglorious.dev/ui/) provides the components (Card, Badge, Button, Select, Switch…) with its `inglorious` theme. `src/styles/theme.css` tunes the theme to the site's neon palette. The theme's fonts are self-hosted (`src/styles/fonts.css`), so the site doesn't import `themes/inglorious-fonts.css`.
 - [`@inglorious/logo`](https://inglorious.dev) is Icy, the 3D logo on the homepage and on `/icy`.
 
 ## Getting started
@@ -46,6 +46,8 @@ src/
   styles/                Global styles, fonts, UI theme overrides, shared page CSS module
 vercel.json              Redirects from the old site's URLs
 ```
+
+SSX aliases `@/` to `src/`: import from another folder with `@/` (`@/common/i18n.js`), and from a file's own folder with `./`.
 
 ### Pages
 
@@ -110,7 +112,7 @@ Add an entry to `src/content/hackathons.js`. After the event, fill in `winner` t
 
 ## Analytics and privacy
 
-Google Analytics is loaded only after the visitor accepts it in the consent banner (`src/app/analytics/`). Accepting and rejecting are equally prominent, closing the banner rejects, and the choice can be changed from the footer. If you add any other tracking or third-party script, update `/privacy` too.
+Google Analytics is loaded only after the visitor accepts it in the consent banner: Inglorious UI's `ConsentBanner`, wired up in `src/app/analytics/`. Accepting and rejecting are equally prominent, closing the banner rejects, and the choice can be changed from the footer. If you add any other tracking or third-party script, update `/privacy` too.
 
 ## Deployment
 

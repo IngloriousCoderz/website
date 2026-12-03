@@ -1,58 +1,36 @@
-.consent {
-  position: fixed;
-  z-index: 100;
-  right: 1rem;
-  bottom: 1rem;
-  width: min(32rem, calc(100vw - 2rem));
-  max-height: calc(100vh - 2rem);
-  overflow-y: auto;
-  padding: 1.5rem;
-  color: var(--text-color);
-  background: rgba(10, 10, 10, 0.95);
-  border: 1px solid rgba(0, 255, 255, 0.4);
-  box-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
+/* The site's look for Inglorious UI's ConsentBanner. */
+.consent:global(.iw-consent-banner) {
+  --iw-consent-banner-bg: rgba(10, 10, 10, 0.95);
+  --iw-consent-banner-border: rgba(0, 255, 255, 0.4);
+  --iw-consent-banner-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
+  --iw-consent-banner-text: var(--text-color);
   font-size: 0.95rem;
   line-height: 1.5;
-}
 
-.title {
-  margin: 0 2rem 0.75rem 0;
-  font-family: "Orbitron";
-  font-size: 1.1rem;
-  text-transform: uppercase;
-  color: var(--neon-cyan);
-}
+  :global(.iw-consent-banner-title) {
+    font-family: "Orbitron";
+    font-size: 1.1rem;
+    font-weight: normal;
+    text-transform: uppercase;
+    color: var(--neon-cyan);
+  }
 
-.text {
-  margin-bottom: 1rem;
-
-  em {
+  :global(.iw-consent-banner-message) em {
     display: block;
     margin-top: 0.5rem;
   }
-}
 
-.close:global(.iw-button) {
-  position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
-  font-size: 1.5rem;
-}
+  :global(.iw-consent-banner-close) {
+    font-size: 1.5rem;
+  }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
+  :global(.iw-button) {
+    box-shadow: none;
 
-/* Accept and reject share the same style: no nudging */
-.button:global(.iw-button) {
-  flex: 1 1 auto;
-  box-shadow: none;
-
-  &:hover,
-  &:focus-visible {
-    color: var(--dark-bg);
-    background: var(--neon-cyan);
+    &:hover,
+    &:focus-visible {
+      color: var(--dark-bg);
+      background: var(--neon-cyan);
+    }
   }
 }

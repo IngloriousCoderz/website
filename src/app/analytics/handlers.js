@@ -1,4 +1,4 @@
-import { getLocaleFromPath } from "../../common/i18n.js"
+import { getLocaleFromPath } from "@/common/i18n.js"
 
 const DAYS_TO_RENEW_CONSENT = 180
 const ONE_DAY_MS = 86_400_000

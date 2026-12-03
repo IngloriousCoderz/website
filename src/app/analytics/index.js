@@ -2,8 +2,9 @@ import { withStorage } from "@inglorious/store/storage"
 import { nothing } from "@inglorious/web"
 import { createAnalytics } from "@inglorious/web/analytics"
 
-import { googleAnalytics } from "../../api/google-analytics.js"
-import { localize } from "../../common/i18n.js"
+import { googleAnalytics } from "@/api/google-analytics.js"
+import { localize } from "@/common/i18n.js"
+
 import { handlers } from "./handlers.js"
 import { template } from "./template.js"
 

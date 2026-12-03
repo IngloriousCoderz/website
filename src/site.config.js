@@ -1,6 +1,5 @@
 import { VitePWA } from "vite-plugin-pwa"
 
-import { noRemoteFontsPlugin } from "../plugins/vite-plugin-no-remote-fonts.js"
 import { postsPlugin } from "../plugins/vite-plugin-posts.js"
 import { I18N, SITE_URL } from "./common/i18n.js"
 
@@ -58,7 +57,6 @@ export default {
 
     plugins: [
       postsPlugin(),
-      noRemoteFontsPlugin(),
       VitePWA({
         workbox: {
           // A multi-page site: never answer a navigation with the homepage's

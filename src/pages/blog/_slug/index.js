@@ -7,16 +7,17 @@ import { html } from "@inglorious/web"
 import { unsafeHTML } from "@inglorious/web/directives/unsafe-html"
 import { when } from "@inglorious/web/directives/when"
 
-import { Layout } from "../../../app/layout/index.js"
+import { Layout } from "@/app/layout/index.js"
 import {
   forLocale,
   formatDate,
   getLocaleFromPath,
   localize,
   pageMeta,
-} from "../../../common/i18n.js"
-import { findMeta, loadPost, slugs, TOPICS } from "../../../common/posts.js"
-import page from "../../../styles/page.module.css"
+} from "@/common/i18n.js"
+import { findMeta, loadPost, slugs, TOPICS } from "@/common/posts.js"
+import page from "@/styles/page.module.css"
+
 import styles from "./style.module.css"
 
 const COPY = {

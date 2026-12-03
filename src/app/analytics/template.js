@@ -1,8 +1,9 @@
-import { Button, IconButton } from "@inglorious/ui"
+import { ConsentBanner } from "@inglorious/ui"
 import { html } from "@inglorious/web"
 import { when } from "@inglorious/web/directives/when"
 
-import { forLocale } from "../../common/i18n.js"
+import { forLocale } from "@/common/i18n.js"
+
 import styles from "./style.module.css"
 
 const MESSAGES = {
@@ -37,42 +38,19 @@ export const template = {
   renderAnalytics({ locale, consent, policyUrl, onAccept, onReject }) {
     const m = forLocale(MESSAGES, locale)
 
-    // Reject and accept look the same, and closing rejects: no nudging.
-    return html`
-      <section
-        class=${styles.consent}
-        role="dialog"
-        aria-labelledby="consent-title"
-        aria-describedby="consent-text"
-      >
-        ${IconButton.render({
-          className: styles.close,
-          variant: "ghost",
-          size: "sm",
-          icon: "×",
-          ariaLabel: m.close,
-          onClick: onReject,
-        })}
-        <h2 id="consent-title" class=${styles.title}>${m.title}</h2>
-        <p id="consent-text" class=${styles.text}>
-          ${m.text} <a href=${policyUrl}>${m.policy}</a>
-          ${when(consent, () => html`<em>${m.current[consent]}</em>`)}
-        </p>
-        <div class=${styles.actions}>
-          ${[
-            [m.reject, onReject],
-            [m.accept, onAccept],
-          ].map(([label, onClick]) =>
-            Button.render({
-              variant: "outline",
-              color: "primary",
-              className: styles.button,
-              children: label,
-              onClick,
-            }),
-          )}
-        </div>
-      </section>
-    `
+    return ConsentBanner.render({
+      id: "consent",
+      isOpen: true,
+      className: styles.consent,
+      title: m.title,
+      message: m.text,
+      children: html`<a href=${policyUrl}>${m.policy}</a>
+        ${when(consent, () => html`<em>${m.current[consent]}</em>`)}`,
+      acceptLabel: m.accept,
+      rejectLabel: m.reject,
+      closeLabel: m.close,
+      onAccept,
+      onReject,
+    })
   },
 }

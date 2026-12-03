@@ -5,10 +5,11 @@ import { html } from "@inglorious/web"
 import { classMap } from "@inglorious/web/directives/class-map"
 import { when } from "@inglorious/web/directives/when"
 
-import { Layout } from "../app/layout/index.js"
-import { forLocale, formatDate, localize, pageMeta } from "../common/i18n.js"
-import { listPosts } from "../common/posts.js"
-import page from "../styles/page.module.css"
+import { Layout } from "@/app/layout/index.js"
+import { forLocale, formatDate, localize, pageMeta } from "@/common/i18n.js"
+import { listPosts } from "@/common/posts.js"
+import page from "@/styles/page.module.css"
+
 import styles from "./index.module.css"
 
 const PATH = "/"
@@ -103,7 +104,7 @@ const CLIENTS = [
 const TESTIMONIALS = [
   {
     author: "Savino Carlone",
-    role: "Senior Web Developer",
+    role: "Solution Architect @ Fattutto",
     href: "https://www.linkedin.com/in/savino-carlone-306b0897/",
     quote: {
       en: "You are as expensive as platinum, but you are worth platinum. Truly, working with you is an extraordinary experience — and I have worked with people who are damn good.",
@@ -112,7 +113,8 @@ const TESTIMONIALS = [
   },
   {
     author: "Davide Dispenza",
-    role: "Senior Front End Developer @ Irion",
+    role: "Senior Full Stack Developer @ Klarna",
+    href: "https://www.linkedin.com/in/davidedispenza/",
     quote: {
       en: "His technical ability is surpassed only by his relentless desire to involve and teach: a true example of a technical leader. His method — experimentation, with absolute precision in following best practices and clean code — is still the basis of all my work.",
       it: "La sua abilità tecnica è superata solo dall'incessante desiderio di coinvolgere e insegnare: un vero esempio di leader tecnico. Il suo metodo — sperimentazione, ma con assoluta precisione nel seguire best practice e clean code — è ancora oggi alla base di tutto il mio lavoro.",
@@ -120,7 +122,8 @@ const TESTIMONIALS = [
   },
   {
     author: "Steven Trinché",
-    role: "Front End Developer @ Vulog",
+    role: "Senior Front End Developer @ Vulog",
+    href: "https://www.linkedin.com/in/steven-trinch%C3%A9-92ba75117/",
     quote: {
       en: "With a year of experience in Vue.js but none in React, I came out of a 3-day React training with a level even higher than my Vue.js one. The best trainer I have ever seen.",
       it: "Con un anno di esperienza in Vue.js e nessuna in React, sono uscito da un corso di 3 giorni su React con un livello persino superiore a quello che avevo in Vue.js. Il miglior formatore che abbia mai visto.",
@@ -202,10 +205,11 @@ const COPY = {
         "We train developers to think before they code. Because the industry already has enough people who can generate output.",
       ],
     ],
-    badge: (web, ssx) =>
+    badge: (web, ssx, ui) =>
       html`<strong>Built on our own tools.</strong> This site runs on ${web}, a
-        framework we wrote from scratch, and ${ssx}, our static site generator.
-        We don't recommend tools we haven't used in production ourselves.`,
+        framework we wrote from scratch, and ${ssx}, our static site generator,
+        and its components come from ${ui}, our design system. We don't
+        recommend tools we haven't used in production ourselves.`,
     founder: "Behind The Code",
     founderText: [
       "Inglorious Coderz was founded and is led by Matteo Antony Mistretta, a.k.a. IceOnFire: software engineer, tech lead, teacher and public speaker, with a career that spans from enterprise Java to modern front-end architectures.",
@@ -305,11 +309,12 @@ const COPY = {
         "Insegniamo agli sviluppatori a pensare prima di scrivere codice. Perché l'industria ha già abbastanza persone capaci di generare output.",
       ],
     ],
-    badge: (web, ssx) =>
+    badge: (web, ssx, ui) =>
       html`<strong>Costruito con i nostri strumenti.</strong> Questo sito gira
         su ${web}, un framework che abbiamo scritto da zero, e su ${ssx}, il
-        nostro generatore di siti statici. Non consigliamo strumenti che non
-        abbiamo usato noi stessi in produzione.`,
+        nostro generatore di siti statici, e i suoi componenti vengono da ${ui},
+        il nostro design system. Non consigliamo strumenti che non abbiamo usato
+        noi stessi in produzione.`,
     founder: "Dietro il codice",
     founderText: [
       "Inglorious Coderz è stata fondata ed è guidata da Matteo Antony Mistretta, alias IceOnFire: ingegnere del software, tech lead, docente e speaker, con una carriera che va dal Java enterprise alle moderne architetture front end.",
@@ -417,10 +422,16 @@ export const Landing = {
                       >Inglorious Web</a
                     >`,
                     html`<a
-                      href="https://inglorious.dev/web/advanced/ssx.html"
+                      href="https://inglorious.dev/ssx/"
                       target="_blank"
                       rel="noopener"
                       >Inglorious SSX</a
+                    >`,
+                    html`<a
+                      href="https://inglorious.dev/ui/"
+                      target="_blank"
+                      rel="noopener"
+                      >Inglorious UI</a
                     >`,
                   )}
                 </p>
