@@ -32,17 +32,11 @@
   }
 }
 
-.close {
+.close:global(.iw-button) {
   position: absolute;
   top: 0.5rem;
-  right: 0.75rem;
-  padding: 0 0.25rem;
+  right: 0.5rem;
   font-size: 1.5rem;
-  line-height: 1;
-  color: inherit;
-  background: none;
-  border: none;
-  cursor: pointer;
 }
 
 .actions {
@@ -52,16 +46,9 @@
 }
 
 /* Accept and reject share the same style: no nudging */
-.button {
+.button:global(.iw-button) {
   flex: 1 1 auto;
-  padding: 0.6rem 1rem;
-  font: inherit;
-  font-weight: bold;
-  color: var(--neon-cyan);
-  background: transparent;
-  border: 1px solid var(--neon-cyan);
-  cursor: pointer;
-  transition: all 0.2s ease;
+  box-shadow: none;
 
   &:hover,
   &:focus-visible {

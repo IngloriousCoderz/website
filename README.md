@@ -6,6 +6,7 @@ It is a static site built with the Inglorious Forge stack:
 
 - [`@inglorious/ssx`](https://inglorious.dev) renders every page to HTML at build time and hydrates it in the browser.
 - [`@inglorious/web`](https://inglorious.dev) and [`@inglorious/store`](https://inglorious.dev) provide the templates (lit-html) and the entity store.
+- [`@inglorious/ui`](https://inglorious.dev/ui/) provides the components (Card, Badge, Button, Select, Switch…) with its `inglorious` theme. `src/styles/theme.css` tunes the theme to the site's neon palette, and `plugins/vite-plugin-no-remote-fonts.js` drops the theme's Google Fonts import: the fonts are self-hosted.
 - [`@inglorious/logo`](https://inglorious.dev) is Icy, the 3D logo on the homepage and on `/icy`.
 
 ## Getting started
@@ -42,7 +43,7 @@ src/
     blog/<slug>/{en,it}.md   Blog posts, one file per language
     hackathons.js            Community events
   api/                   Google Analytics adapter
-  styles/                Global styles, fonts, shared page CSS module
+  styles/                Global styles, fonts, UI theme overrides, shared page CSS module
 vercel.json              Redirects from the old site's URLs
 ```
 

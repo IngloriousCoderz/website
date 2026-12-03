@@ -1,5 +1,6 @@
 import "@inglorious/logo/style.css"
 
+import { Button, Card } from "@inglorious/ui"
 import { html } from "@inglorious/web"
 import { classMap } from "@inglorious/web/directives/class-map"
 import { when } from "@inglorious/web/directives/when"
@@ -404,24 +405,27 @@ export const Landing = {
                 `,
               )}
             </div>
-            <div class=${page.techBadge}>
-              <p>
-                ${c.badge(
-                  html`<a
-                    href="https://inglorious.dev/web/"
-                    target="_blank"
-                    rel="noopener"
-                    >Inglorious Web</a
-                  >`,
-                  html`<a
-                    href="https://inglorious.dev/web/advanced/ssx.html"
-                    target="_blank"
-                    rel="noopener"
-                    >Inglorious SSX</a
-                  >`,
-                )}
-              </p>
-            </div>
+            ${Card.render({
+              className: page.techBadge,
+              children: html`
+                <p>
+                  ${c.badge(
+                    html`<a
+                      href="https://inglorious.dev/web/"
+                      target="_blank"
+                      rel="noopener"
+                      >Inglorious Web</a
+                    >`,
+                    html`<a
+                      href="https://inglorious.dev/web/advanced/ssx.html"
+                      target="_blank"
+                      rel="noopener"
+                      >Inglorious SSX</a
+                    >`,
+                  )}
+                </p>
+              `,
+            })}
           </section>
 
           <section class=${page.container} id="founder">
@@ -469,9 +473,10 @@ export const Landing = {
           <section class=${page.container}>
             <h2>${c.beyond}</h2>
             <div class=${page.cards}>
-              <article class=${page.card}>
-                <h3>${c.latest}</h3>
-                <ul class=${styles.latest}>
+              ${Card.render({
+                isHoverable: true,
+                title: c.latest,
+                children: html`<ul class=${styles.latest}>
                   ${posts.map(
                     (post) => html`
                       <li>
@@ -484,38 +489,41 @@ export const Landing = {
                       </li>
                     `,
                   )}
-                </ul>
-                <p class=${page.cardCta}>
-                  <a href=${localize("/blog", locale)}>${c.allPosts} →</a>
-                </p>
-              </article>
-
-              <article class=${page.card}>
-                <h3>${c.talksTitle}</h3>
-                <p>${c.talksText}</p>
-                <p class=${page.cardCta}>
-                  <a href=${localize("/talks", locale)}>${c.talksCta} →</a>
-                </p>
-              </article>
-
-              <article class="${page.card} ${page.highlight}">
-                <h3>${c.communityTitle}</h3>
-                <p>${c.communityText}</p>
-                <p class=${page.cardCta}>
-                  <a href=${localize("/community", locale)}
-                    >${c.communityCta} →</a
-                  >
-                </p>
-              </article>
+                </ul>`,
+                footer: html`<a href=${localize("/blog", locale)}
+                  >${c.allPosts} →</a
+                >`,
+              })}
+              ${Card.render({
+                isHoverable: true,
+                title: c.talksTitle,
+                children: html`<p>${c.talksText}</p>`,
+                footer: html`<a href=${localize("/talks", locale)}
+                  >${c.talksCta} →</a
+                >`,
+              })}
+              ${Card.render({
+                isHoverable: true,
+                className: page.highlight,
+                title: c.communityTitle,
+                children: html`<p>${c.communityText}</p>`,
+                footer: html`<a href=${localize("/community", locale)}
+                  >${c.communityCta} →</a
+                >`,
+              })}
             </div>
           </section>
 
           <section class=${page.cta}>
             <div class=${page.container}>
               <h2>${c.ctaTitle}</h2>
-              <a href="mailto:info@ingloriouscoderz.it" class=${page.ctaButton}
-                >${c.ctaButton}</a
-              >
+              ${Button.render({
+                href: "mailto:info@ingloriouscoderz.it",
+                color: "primary",
+                size: "lg",
+                className: page.ctaButton,
+                children: c.ctaButton,
+              })}
               <div class=${styles.contactInfo}>
                 <p>${c.based}</p>
                 <p>

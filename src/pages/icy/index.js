@@ -1,6 +1,7 @@
 import "@inglorious/logo/style.css"
 
 import { Logo } from "@inglorious/logo"
+import { Card, Select, Switch } from "@inglorious/ui"
 import { html } from "@inglorious/web"
 
 import { Layout } from "../../app/layout/index.js"
@@ -89,65 +90,49 @@ export const Icy = {
             ${c.intro.map((p) => html`<p class=${page.pageIntro}>${p}</p>`)}
 
             <div class=${styles.icy}>
-              <form
-                class=${page.card}
-                @submit=${(event) => event.preventDefault()}
-              >
-                <p class=${styles.name}>${c.yourOwn} ${name}</p>
-                <p>${c.hint}</p>
-                <br />
+              ${Card.render({
+                children: html`
+                  <form @submit=${(event) => event.preventDefault()}>
+                    <p class=${styles.name}>${c.yourOwn} ${name}</p>
+                    <p>${c.hint}</p>
 
-                ${[c.left, c.right].map(
-                  (legend, index) => html`
-                    <fieldset>
-                      <legend>${legend}</legend>
-                      <label>
-                        ${c.letter}
-                        <select
-                          .value=${faces[index].image}
-                          @change=${change(index, "image")}
-                        >
-                          ${LETTERS.map(
-                            (letter) =>
-                              html`<option
-                                value=${letter}
-                                ?selected=${letter === faces[index].image}
-                              >
-                                ${letter}
-                              </option>`,
-                          )}
-                        </select>
-                      </label>
-                      <label>
-                        ${c.reverse}
-                        <input
-                          type="checkbox"
-                          .checked=${faces[index].reverse}
-                          @change=${change(index, "reverse")}
-                        />
-                      </label>
-                      <label>
-                        ${c.eye}
-                        <input
-                          type="checkbox"
-                          .checked=${faces[index].eye}
-                          @change=${change(index, "eye")}
-                        />
-                      </label>
-                    </fieldset>
-                  `,
-                )}
+                    ${[c.left, c.right].map(
+                      (legend, index) => html`
+                        <fieldset>
+                          <legend>${legend}</legend>
+                          ${Select.render({
+                            id: `face-${index}-image`,
+                            label: c.letter,
+                            options: LETTERS,
+                            value: faces[index].image,
+                            onChange: change(index, "image"),
+                          })}
+                          ${Switch.render({
+                            label: c.reverse,
+                            isChecked: faces[index].reverse,
+                            onChange: change(index, "reverse"),
+                          })}
+                          ${Switch.render({
+                            label: c.eye,
+                            isChecked: faces[index].eye,
+                            onChange: change(index, "eye"),
+                          })}
+                        </fieldset>
+                      `,
+                    )}
 
-                <p class=${page.cardMeta}>
-                  ${c.builtWith}
-                  <a
-                    href="https://www.npmjs.com/package/@inglorious/logo"
-                    target="_blank"
-                    rel="noopener"
-                    >@inglorious/logo</a
-                  >
-                </p>
-              </form>
+                    <p class=${page.cardMeta}>
+                      ${c.builtWith}
+                      <a
+                        href="https://www.npmjs.com/package/@inglorious/logo"
+                        target="_blank"
+                        rel="noopener"
+                        >@inglorious/logo</a
+                      >
+                    </p>
+                  </form>
+                `,
+              })}
 
               <div class=${styles.stage}>${Logo.render(entity)}</div>
             </div>
@@ -170,12 +155,7 @@ export const metadata = (entity) => {
 }
 
 function handleChange(entityId, api) {
-  return (index, field) => (event) => {
-    const { type, checked, value } = event.target
-    api.notify(`#${entityId}:faceChange`, {
-      index,
-      field,
-      value: type === "checkbox" ? checked : value,
-    })
+  return (index, field) => (value) => {
+    api.notify(`#${entityId}:faceChange`, { index, field, value })
   }
 }

@@ -1,3 +1,4 @@
+import { Button, IconButton } from "@inglorious/ui"
 import { html } from "@inglorious/web"
 import { when } from "@inglorious/web/directives/when"
 
@@ -44,26 +45,32 @@ export const template = {
         aria-labelledby="consent-title"
         aria-describedby="consent-text"
       >
-        <button
-          class=${styles.close}
-          type="button"
-          aria-label=${m.close}
-          @click=${onReject}
-        >
-          ×
-        </button>
+        ${IconButton.render({
+          className: styles.close,
+          variant: "ghost",
+          size: "sm",
+          icon: "×",
+          ariaLabel: m.close,
+          onClick: onReject,
+        })}
         <h2 id="consent-title" class=${styles.title}>${m.title}</h2>
         <p id="consent-text" class=${styles.text}>
           ${m.text} <a href=${policyUrl}>${m.policy}</a>
           ${when(consent, () => html`<em>${m.current[consent]}</em>`)}
         </p>
         <div class=${styles.actions}>
-          <button type="button" class=${styles.button} @click=${onReject}>
-            ${m.reject}
-          </button>
-          <button type="button" class=${styles.button} @click=${onAccept}>
-            ${m.accept}
-          </button>
+          ${[
+            [m.reject, onReject],
+            [m.accept, onAccept],
+          ].map(([label, onClick]) =>
+            Button.render({
+              variant: "outline",
+              color: "primary",
+              className: styles.button,
+              children: label,
+              onClick,
+            }),
+          )}
         </div>
       </section>
     `

@@ -198,7 +198,6 @@
   list-style: none;
   display: grid;
   gap: 0.75rem;
-  margin-bottom: 1rem;
 
   time {
     display: block;

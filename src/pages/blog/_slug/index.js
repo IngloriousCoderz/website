@@ -2,6 +2,7 @@ import "highlight.js/styles/atom-one-dark.min.css"
 import "katex/dist/katex.min.css"
 
 import { handleRequest } from "@inglorious/store/async"
+import { Badge } from "@inglorious/ui"
 import { html } from "@inglorious/web"
 import { unsafeHTML } from "@inglorious/web/directives/unsafe-html"
 import { when } from "@inglorious/web/directives/when"
@@ -100,9 +101,10 @@ export const Post = {
             post.topic,
             () =>
               html`<p class=${page.cardMeta}>
-                <span class=${page.badge}
-                  >${forLocale(TOPICS[post.topic], locale)}</span
-                >
+                ${Badge.render({
+                  className: page.badge,
+                  children: forLocale(TOPICS[post.topic], locale),
+                })}
               </p>`,
           )}
           <h1 class=${page.pageTitle}>${post.title}</h1>

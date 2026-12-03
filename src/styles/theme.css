@@ -1,0 +1,110 @@
+/*
+ * The Inglorious UI theme, tuned to the site's neon palette. Imported after
+ * the theme, so these rules win over it at the same specificity.
+ */
+
+.iw-theme-inglorious {
+  /* The metal wallpaper on the body shows through. */
+  background-color: transparent;
+
+  /* Self-hosted in fonts.css, with the body's fallbacks. */
+  --iw-font-family: "Oxanium", "Courier New", monospace;
+
+  --iw-color-text: var(--text-color);
+  --iw-color-text-secondary: var(--title-color);
+  --iw-color-border: var(--shade-color);
+  --iw-color-border-focus: var(--neon-cyan);
+
+  --iw-color-primary: var(--neon-cyan);
+  --iw-color-primary-hover: var(--neon-magenta);
+  --iw-color-primary-active: var(--neon-magenta);
+  --iw-color-primary-emphasis: var(--neon-cyan);
+  --iw-color-primary-text: var(--dark-bg);
+  --iw-color-accent: var(--neon-magenta);
+
+  --iw-button-shadow: 0 0 30px var(--neon-cyan);
+  --iw-button-shadow-hover: 0 0 40px var(--neon-magenta);
+  --iw-button-shadow-active: 0 0 20px var(--neon-magenta);
+
+  --iw-input-bg: var(--dark-bg);
+  --iw-input-border: var(--neon-cyan);
+  --iw-input-shadow-focus: 0 0 10px rgba(0, 255, 255, 0.3);
+
+  --iw-card-bg: var(--dark-panel);
+  --iw-card-border: transparent;
+  --iw-card-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+  --iw-card-shadow-hover: 0 5px 25px rgba(0, 255, 255, 0.3);
+
+  /*
+   * Cards are translucent panels with a glow: the theme's cut corner would
+   * clip the glow, and its border trick needs an opaque background.
+   */
+  .iw-card {
+    clip-path: none;
+    background-color: var(--iw-card-bg);
+    transition: all 0.3s ease;
+
+    > :last-child {
+      clip-path: none;
+    }
+
+    .iw-card-header,
+    .iw-card-body,
+    .iw-card-footer {
+      background-color: transparent;
+    }
+  }
+
+  .iw-card-header {
+    padding: 1.5rem 1.5rem 0;
+    border-bottom: none;
+  }
+
+  .iw-card-title {
+    font-family: "Orbitron";
+    font-size: 1.3rem;
+    font-weight: normal;
+    color: var(--neon-magenta);
+  }
+
+  .iw-card-subtitle {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--title-color);
+  }
+
+  .iw-card-body {
+    padding: 0.75rem 1.5rem;
+
+    &:first-child {
+      padding-top: 1.5rem;
+    }
+
+    &:last-child {
+      padding-bottom: 1.5rem;
+    }
+
+    p + p {
+      margin-top: 0.75rem;
+    }
+  }
+
+  .iw-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0 1.5rem 1.5rem;
+    border-top: none;
+    background-color: transparent;
+  }
+
+  .iw-badge {
+    text-transform: uppercase;
+  }
+
+  .iw-button {
+    font-weight: bold;
+    transition: all 0.3s ease;
+  }
+}

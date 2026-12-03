@@ -1,3 +1,4 @@
+import { Card } from "@inglorious/ui"
 import { html } from "@inglorious/web"
 
 import { Layout } from "../../app/layout/index.js"
@@ -57,19 +58,21 @@ export const Blog = {
                     .filter((post) => post.topic === topic)
                     .map(
                       (post) => html`
-                        <li class=${page.card}>
-                          <h3>
-                            <a href=${localize(`/blog/${post.slug}`, locale)}
+                        <li>
+                          ${Card.render({
+                            isHoverable: true,
+                            title: html`<a
+                              href=${localize(`/blog/${post.slug}`, locale)}
                               >${post.title}</a
-                            >
-                          </h3>
-                          <p>${post.description}</p>
-                          <p class=${page.cardMeta}>
-                            <time datetime=${post.date}
-                              >${formatDate(post.date, locale)}</time
-                            >
-                            · ${c.by} ${post.author}
-                          </p>
+                            >`,
+                            children: html`<p>${post.description}</p>`,
+                            footer: html`<p class=${page.cardMeta}>
+                              <time datetime=${post.date}
+                                >${formatDate(post.date, locale)}</time
+                              >
+                              · ${c.by} ${post.author}
+                            </p>`,
+                          })}
                         </li>
                       `,
                     )}

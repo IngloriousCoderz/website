@@ -1,4 +1,13 @@
+import "@inglorious/ui/base.css"
+import "@inglorious/ui/themes/inglorious.css"
+import "@inglorious/ui/badge.css"
+import "@inglorious/ui/button.css"
+import "@inglorious/ui/card.css"
+import "@inglorious/ui/icon-button.css"
+import "@inglorious/ui/select.css"
+import "@inglorious/ui/switch.css"
 import "../../styles/global.css"
+import "../../styles/theme.css"
 
 import { template } from "./template.js"
 

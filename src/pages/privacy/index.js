@@ -1,3 +1,4 @@
+import { Button } from "@inglorious/ui"
 import { html } from "@inglorious/web"
 
 import { Layout } from "../../app/layout/index.js"
@@ -341,9 +342,13 @@ export const Privacy = {
             </p>
             ${c.body(open)}
             <div class=${page.cta}>
-              <button type="button" class=${page.ctaButton} @click=${open}>
-                ${c.preferences}
-              </button>
+              ${Button.render({
+                color: "primary",
+                size: "lg",
+                className: page.ctaButton,
+                children: c.preferences,
+                onClick: open,
+              })}
             </div>
           </article>
         `,

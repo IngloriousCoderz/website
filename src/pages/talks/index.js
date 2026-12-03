@@ -1,3 +1,4 @@
+import { Badge, Button, Card } from "@inglorious/ui"
 import { html, nothing } from "@inglorious/web"
 
 import { Layout } from "../../app/layout/index.js"
@@ -161,17 +162,17 @@ export const Talks = {
             <ol class=${styles.timeline}>
               ${TALKS.map(
                 (talk) => html`
-                  <li class=${page.card}>
-                    <p class=${page.cardMeta}>
-                      <span class=${page.badge}
-                        >${forLocale(talk.kind, locale)}</span
-                      >
-                      ${talk.event} · ${talk.year}
-                    </p>
-                    <h3>${talk.title}</h3>
-                    <p>${forLocale(talk.text, locale)}</p>
-                    <p class=${page.cardCta}>
-                      ${talk.links.map(
+                  <li>
+                    ${Card.render({
+                      isHoverable: true,
+                      title: talk.title,
+                      subtitle: html`${Badge.render({
+                        className: page.badge,
+                        children: forLocale(talk.kind, locale),
+                      })}
+                      ${talk.event} · ${talk.year}`,
+                      children: html`<p>${forLocale(talk.text, locale)}</p>`,
+                      footer: talk.links.map(
                         (link) => html`
                           <a
                             href=${link.isInternal ? localize(link.href, locale) : link.href}
@@ -180,25 +181,30 @@ export const Talks = {
                             >${forLocale(link.label, locale)} →</a
                           >
                         `,
-                      )}
-                    </p>
+                      ),
+                    })}
                   </li>
                 `,
               )}
             </ol>
 
-            <div class=${page.techBadge}>
-              <h3>${c.trainingTitle}</h3>
-              <p>${c.training}</p>
-            </div>
+            ${Card.render({
+              className: page.techBadge,
+              title: c.trainingTitle,
+              children: html`<p>${c.training}</p>`,
+            })}
           </section>
 
           <section class=${page.cta}>
             <div class=${page.container}>
               <p class=${page.ctaText}>${c.ctaText}</p>
-              <a href="mailto:info@ingloriouscoderz.it" class=${page.ctaButton}
-                >${c.ctaButton}</a
-              >
+              ${Button.render({
+                href: "mailto:info@ingloriouscoderz.it",
+                color: "primary",
+                size: "lg",
+                className: page.ctaButton,
+                children: c.ctaButton,
+              })}
             </div>
           </section>
         `,

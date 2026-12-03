@@ -1,3 +1,4 @@
+import { Card } from "@inglorious/ui"
 import { html } from "@inglorious/web"
 import { when } from "@inglorious/web/directives/when"
 
@@ -122,18 +123,16 @@ export const Community = {
             <p class=${page.pageIntro}>${c.intro}</p>
 
             <h2>${c.hackathons}</h2>
-            ${hackathons.map(
-              (event) => html`
-                <article
-                  class="${page.card} ${page.highlight} ${styles.hackathon}"
-                >
-                  <p class=${page.cardMeta}>
-                    <time datetime=${event.date}
-                      >${formatDate(event.date, locale)}</time
-                    >
-                    · ${event.time} · ${event.place}
-                  </p>
-                  <h3>${event.name}</h3>
+            ${hackathons.map((event) =>
+              Card.render({
+                className: `${page.highlight} ${styles.hackathon}`,
+                isHoverable: true,
+                title: event.name,
+                subtitle: html`<time datetime=${event.date}
+                    >${formatDate(event.date, locale)}</time
+                  >
+                  · ${event.time} · ${event.place}`,
+                children: html`
                   <p>${c.hackathonText}</p>
                   <p class=${page.cardMeta}>
                     ${c.poweredBy} ${event.organizer} ·
@@ -150,23 +149,22 @@ export const Community = {
                       () => html`<p>${c.tbd}</p>`,
                     )}
                   </div>
-                </article>
-              `,
+                `,
+              }),
             )}
 
             <h2>${c.initiatives}</h2>
             <div class=${page.cards}>
-              ${INITIATIVES.map(
-                (item) => html`
-                  <article class=${page.card}>
-                    <h3>${item.title}</h3>
-                    <p class=${page.cardMeta}>
-                      ${forLocale(item.meta, locale)}
-                    </p>
-                    <p>${forLocale(item.text, locale)}</p>
-                    ${when(item.links.length, () => this.renderLinks(item.links))}
-                  </article>
-                `,
+              ${INITIATIVES.map((item) =>
+                Card.render({
+                  isHoverable: true,
+                  title: item.title,
+                  subtitle: forLocale(item.meta, locale),
+                  children: html`<p>${forLocale(item.text, locale)}</p>`,
+                  footer: item.links.length
+                    ? this.renderLinks(item.links)
+                    : undefined,
+                }),
               )}
             </div>
           </section>

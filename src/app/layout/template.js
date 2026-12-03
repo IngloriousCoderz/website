@@ -48,10 +48,13 @@ export const template = {
    * @param {Object} api - Only to render the consent banner.
    */
   renderLayout(props, api) {
+    // The body is SSX's: the theme classes go on the outermost element here.
     return html`
-      ${this.renderHeader(props)}
-      <div id="content">${props.content}</div>
-      ${this.renderFooter(props)} ${api.render("analytics")}
+      <div class="iw-theme-inglorious">
+        ${this.renderHeader(props)}
+        <div id="content">${props.content}</div>
+        ${this.renderFooter(props)} ${api.render("analytics")}
+      </div>
     `
   },
 

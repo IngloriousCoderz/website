@@ -51,33 +51,11 @@
   gap: 2rem;
 }
 
-.card {
-  padding: 1.5rem;
-  background-color: var(--dark-panel);
-  box-shadow:
-    0 1px 3px rgba(0, 0, 0, 0.12),
-    0 1px 2px rgba(0, 0, 0, 0.24);
-  transition: all 0.3s ease;
-
-  &:hover {
-    box-shadow: 0 5px 25px rgba(0, 255, 255, 0.3);
-  }
-
-  h3 {
-    font-family: "Orbitron";
-    color: var(--neon-magenta);
-    font-size: 1.3rem;
-    margin-bottom: 0.5rem;
-  }
-
-  p + p {
-    margin-top: 0.75rem;
-  }
-}
+/* Variations of Inglorious UI's Card and Badge: see styles/theme.css. */
 
 .highlight {
-  border: 1px solid var(--neon-cyan);
-  box-shadow: 0 0 20px rgba(0, 255, 255, 0.25);
+  --iw-card-border: var(--neon-cyan);
+  --iw-card-shadow: 0 0 20px rgba(0, 255, 255, 0.25);
 }
 
 .card-meta {
@@ -91,14 +69,10 @@
   gap: 1rem;
 }
 
-.badge {
-  display: inline-block;
-  padding: 0 0.5rem;
+.badge:global(.iw-badge) {
+  --iw-badge-accent: var(--heading-color);
+  --iw-badge-on-accent: var(--dark-bg);
   margin-right: 0.25rem;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  color: var(--dark-bg);
-  background: var(--heading-color);
 }
 
 .tags {
@@ -107,23 +81,33 @@
   gap: 0.5rem;
 }
 
-.tag {
+.tag:global(.iw-badge) {
+  --iw-badge-accent: var(--shade-color);
+  --iw-badge-emphasis: var(--text-color);
   font-family: "Fira Code", monospace;
-  font-size: 0.8rem;
-  padding: 0 0.5rem;
-  border: 1px solid var(--shade-color);
+  text-transform: none;
 }
 
-.tech-badge {
+.tech-badge:global(.iw-card) {
+  --iw-card-border: var(--active-color);
   text-align: center;
-  padding: 3rem;
-  background: var(--dark-panel);
-  border: 1px solid var(--active-color);
 
-  h3 {
-    font-family: "Orbitron";
+  :global(.iw-card-header),
+  :global(.iw-card-body) {
+    padding-inline: 3rem;
+  }
+
+  :global(.iw-card-header),
+  :global(.iw-card-body:first-child) {
+    padding-top: 3rem;
+  }
+
+  :global(.iw-card-body:last-child) {
+    padding-bottom: 3rem;
+  }
+
+  :global(.iw-card-title) {
     color: var(--heading-color);
-    margin-bottom: 1rem;
   }
 }
 
@@ -131,25 +115,15 @@
   text-align: center;
 }
 
-.cta-button {
-  display: inline-block;
+.cta-button:global(.iw-button) {
   margin-bottom: 1.5rem;
   padding: 1.5rem 3rem;
   font-size: 1.5rem;
-  color: var(--dark-bg);
-  background: var(--neon-cyan);
-  border: none;
-  text-decoration: none;
   font-family: "Courier New", monospace;
-  font-weight: bold;
   text-transform: uppercase;
-  box-shadow: 0 0 30px var(--neon-cyan);
-  transition: all 0.3s ease;
-  cursor: pointer;
+  border: none;
 
   &:hover {
-    background: var(--neon-magenta);
-    box-shadow: 0 0 40px var(--neon-magenta);
     transform: scale(1.05);
   }
 }

@@ -1,5 +1,5 @@
+import { Badge, Button, Card } from "@inglorious/ui"
 import { html } from "@inglorious/web"
-import { classMap } from "@inglorious/web/directives/class-map"
 import { when } from "@inglorious/web/directives/when"
 
 import { Layout } from "../../app/layout/index.js"
@@ -196,38 +196,38 @@ export const Work = {
             <p class=${page.pageIntro}>${c.intro}</p>
 
             <div class=${page.cards}>
-              ${CASES.map(
-                (item) => html`
-                  <article
-                    class=${classMap({
-                      [page.card]: true,
-                      [styles.failure]: item.isFailure,
-                    })}
-                  >
-                    <h3>${item.title}</h3>
-                    <p class=${page.cardMeta}>
-                      ${item.client}${when(
-                        item.isFailure,
-                        () =>
-                          html` ·
-                            <span class=${page.badge}>${c.failure}</span>`,
-                      )}
-                    </p>
+              ${CASES.map((item) =>
+                Card.render({
+                  isHoverable: true,
+                  className: item.isFailure ? styles.failure : "",
+                  title: item.title,
+                  subtitle: html`${item.client}${when(
+                    item.isFailure,
+                    () =>
+                      html` ·
+                      ${Badge.render({
+                        className: page.badge,
+                        children: c.failure,
+                      })}`,
+                  )}`,
+                  children: html`
                     ${forLocale(item.text, locale).map((p) => html`<p>${p}</p>`)}
                     <p class=${page.tags}>
-                      ${item.stack.map((s) => html`<span class=${page.tag}>${s}</span>`)}
+                      ${item.stack.map((s) =>
+                        Badge.render({
+                          variant: "outline",
+                          className: page.tag,
+                          children: s,
+                        }),
+                      )}
                     </p>
-                    ${when(
-                      item.href,
-                      () =>
-                        html`<p class=${page.cardCta}>
-                          <a href=${item.href} target="_blank" rel="noopener"
-                            >${c.visit} →</a
-                          >
-                        </p>`,
-                    )}
-                  </article>
-                `,
+                  `,
+                  footer: item.href
+                    ? html`<a href=${item.href} target="_blank" rel="noopener"
+                        >${c.visit} →</a
+                      >`
+                    : undefined,
+                }),
               )}
             </div>
           </section>
@@ -235,9 +235,13 @@ export const Work = {
           <section class=${page.cta}>
             <div class=${page.container}>
               <p class=${page.ctaText}>${c.ctaText}</p>
-              <a href="mailto:info@ingloriouscoderz.it" class=${page.ctaButton}
-                >${c.ctaButton}</a
-              >
+              ${Button.render({
+                href: "mailto:info@ingloriouscoderz.it",
+                color: "primary",
+                size: "lg",
+                className: page.ctaButton,
+                children: c.ctaButton,
+              })}
             </div>
           </section>
         `,
