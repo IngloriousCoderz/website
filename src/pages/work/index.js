@@ -1,4 +1,4 @@
-import { Badge, Button, Card } from "@inglorious/ui"
+import { Badge, Button, Card, Container, Flex, Grid } from "@inglorious/ui"
 import { html } from "@inglorious/web"
 import { when } from "@inglorious/web/directives/when"
 
@@ -192,58 +192,72 @@ export const Work = {
         locale,
         path: PATH,
         content: html`
-          <section class="${page.container} ${page.page}">
-            <h1 class=${page.pageTitle}>${c.heading}</h1>
-            <p class=${page.pageIntro}>${c.intro}</p>
+          ${Container.render({
+            element: "section",
+            maxWidth: "xl",
+            className: `${page.section} ${page.page}`,
+            children: html`
+              <h1 class=${page.pageTitle}>${c.heading}</h1>
+              <p class=${page.pageIntro}>${c.intro}</p>
 
-            <div class=${page.cards}>
-              ${CASES.map((item) =>
-                Card.render({
-                  isHoverable: true,
-                  className: item.isFailure ? styles.failure : "",
-                  title: item.title,
-                  subtitle: html`${item.client}${when(
-                    item.isFailure,
-                    () =>
-                      html` ·
-                      ${Badge.render({
-                        className: page.badge,
-                        children: c.failure,
-                      })}`,
-                  )}`,
-                  children: html`
-                    ${forLocale(item.text, locale).map((p) => html`<p>${p}</p>`)}
-                    <p class=${page.tags}>
-                      ${item.stack.map((s) =>
-                        Badge.render({
-                          variant: "outline",
-                          className: page.tag,
-                          children: s,
-                        }),
-                      )}
-                    </p>
-                  `,
-                  footer: item.href
-                    ? html`<a href=${item.href} target="_blank" rel="noopener"
-                        >${c.visit} →</a
-                      >`
-                    : undefined,
-                }),
-              )}
-            </div>
-          </section>
+              ${Grid.render({
+                minColumnWidth: "20rem",
+                gap: "xl",
+                children: CASES.map((item) =>
+                  Card.render({
+                    isHoverable: true,
+                    className: item.isFailure ? styles.failure : "",
+                    title: item.title,
+                    subtitle: html`${item.client}${when(
+                      item.isFailure,
+                      () =>
+                        html` ·
+                        ${Badge.render({
+                          className: page.badge,
+                          children: c.failure,
+                        })}`,
+                    )}`,
+                    children: html`
+                      ${forLocale(item.text, locale).map((p) => html`<p>${p}</p>`)}
+                      ${Flex.render({
+                        element: "p",
+                        wrap: "wrap",
+                        gap: "sm",
+                        children: item.stack.map((s) =>
+                          Badge.render({
+                            variant: "outline",
+                            className: page.tag,
+                            children: s,
+                          }),
+                        ),
+                      })}
+                    `,
+                    footer: item.href
+                      ? html`<a href=${item.href} target="_blank" rel="noopener"
+                          >${c.visit} →</a
+                        >`
+                      : undefined,
+                  }),
+                ),
+              })}
+            `,
+          })}
 
           <section class=${page.cta}>
-            <div class=${page.container}>
-              <p class=${page.ctaText}>${c.ctaText}</p>
-              ${Button.render({
-                href: "mailto:info@ingloriouscoderz.it",
-                color: "primary",
-                size: "lg",
-                className: page.ctaButton,
-                children: c.ctaButton,
-              })}
-            </div>
+            ${Container.render({
+              maxWidth: "xl",
+              className: page.section,
+              children: html`
+                <p class=${page.ctaText}>${c.ctaText}</p>
+                ${Button.render({
+                  href: "mailto:info@ingloriouscoderz.it",
+                  color: "primary",
+                  size: "lg",
+                  className: page.ctaButton,
+                  children: c.ctaButton,
+                })}
+              `,
+            })}
           </section>
         `,
       },

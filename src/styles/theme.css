@@ -91,9 +91,6 @@
   }
 
   .iw-card-footer {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
     padding: 0 1.5rem 1.5rem;
     border-top: none;
     background-color: transparent;

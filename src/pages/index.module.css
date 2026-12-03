@@ -1,20 +1,8 @@
 .hero-section {
   min-height: calc(100vh - var(--header-height));
-  display: flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-}
-
-.logo {
-  display: flex;
-  justify-content: center;
 }
 
 .hero {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
   text-align: center;
   position: relative;
 
@@ -58,50 +46,38 @@
   font-size: 1.2rem;
 }
 
-.principles {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-}
+/* Variations of Inglorious UI's Card, two classes to outweigh styles/theme.css. */
 
-.principle {
+.principle:global(.iw-card) {
+  --iw-card-shadow-hover: 0 5px 25px rgba(0, 255, 255, 0.5);
   margin-bottom: 1rem;
-  padding: 1rem;
-  background-color: var(--dark-panel);
-  box-shadow:
-    0 1px 3px rgba(0, 0, 0, 0.12),
-    0 1px 2px rgba(0, 0, 0, 0.24);
-  transition: all 0.3s ease;
 
   &:hover {
     transform: translateY(-5px);
-    box-shadow: 0 5px 25px rgba(0, 255, 255, 0.5);
   }
 
-  h3 {
-    color: var(--neon-magenta);
-    margin-bottom: 1rem;
+  :global(.iw-card-header) {
+    padding: 1rem 1rem 0;
+  }
+
+  :global(.iw-card-body) {
+    padding: 1rem;
+  }
+
+  :global(.iw-card-title) {
     font-size: 1.5rem;
     text-transform: uppercase;
   }
 }
 
 .clients {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 2rem;
   margin-bottom: 3rem;
 }
 
 .client {
-  display: flex;
-  justify-content: center;
-  align-items: center;
   width: 8rem;
   height: 8rem;
   border: 1px solid var(--neon-green);
-  padding: 1rem;
   background: rgba(0, 255, 0, 0.25);
   transition: all 0.3s ease;
 
@@ -128,60 +104,51 @@
 }
 
 .services {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  gap: 2rem;
   margin-bottom: 2rem;
 }
 
-.service {
+.service:global(.iw-card) {
+  --iw-card-shadow: none;
+  --iw-card-shadow-hover: 0 0 20px rgba(255, 255, 0, 0.4);
   text-align: center;
-  padding: 1rem;
-  background-color: var(--dark-panel);
-  transition: all 0.3s ease;
 
-  &:hover {
-    box-shadow: 0 0 20px rgba(255, 255, 0, 0.4);
+  :global(.iw-card-header) {
+    padding: 1rem 1rem 0;
   }
 
-  h3 {
-    font-family: "Orbitron";
+  :global(.iw-card-body) {
+    padding: 1rem;
+  }
+
+  :global(.iw-card-title) {
     color: var(--heading-color);
-    margin-bottom: 1rem;
-    font-size: 1.3rem;
   }
 }
 
-.founder {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 2rem;
-  align-items: center;
-  padding: 2rem;
-  background: var(--dark-panel);
-  border: 1px solid var(--neon-magenta);
+.founder:global(.iw-card) {
+  --iw-card-border: var(--neon-magenta);
+
+  :global(.iw-card-body) {
+    padding: 2rem;
+  }
 }
 
-.founder-text p + p {
-  margin-top: 1rem;
+/* Side by side, until the links need a row of their own. */
+.founder-text {
+  flex: 2 1 24rem;
+
+  p + p {
+    margin-top: 1rem;
+  }
 }
 
 .founder-links {
+  flex: 1 1 12rem;
   list-style: none;
-  display: grid;
-  gap: 0.75rem;
   font-size: 1.1rem;
 }
 
-.testimonials {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-  gap: 2rem;
-}
-
-.testimonial {
-  padding: 1.5rem;
-  background: var(--dark-panel);
+.testimonial:global(.iw-card) {
   border-left: 3px solid var(--neon-cyan);
   font-style: italic;
 
@@ -196,8 +163,6 @@
 
 .latest {
   list-style: none;
-  display: grid;
-  gap: 0.75rem;
 
   time {
     display: block;
@@ -217,9 +182,5 @@
 
   .tagline {
     font-size: 1.5rem;
-  }
-
-  .founder {
-    grid-template-columns: 1fr;
   }
 }

@@ -1,21 +1,20 @@
-.header {
-  position: sticky;
-  top: 0;
+/* Inglorious UI's AppBar, translucent over the page. */
+.header:global(.iw-app-bar) {
+  --iw-app-bar-bg: rgba(10, 10, 10, 0.8);
   z-index: 10;
-  display: flex;
-  align-items: center;
   gap: 1.5rem;
   min-height: var(--header-height);
   padding: 0.75rem 20px;
-  background: rgba(10, 10, 10, 0.8);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+
+  /* The nav takes the free space, with the language switch right after it. */
+  :global(.iw-app-bar-trailing) {
+    margin-inline-start: 0;
+  }
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
   font-family: "Orbitron";
   color: var(--title-color);
   text-transform: uppercase;
@@ -23,9 +22,6 @@
 }
 
 .nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem;
   margin-left: auto;
   font-family: "Orbitron";
   font-size: 0.9rem;
@@ -74,10 +70,14 @@
 }
 
 @media (max-width: 768px) {
-  .header {
+  .header:global(.iw-app-bar) {
     position: static;
     flex-wrap: wrap;
     gap: 0.5rem 1rem;
+
+    :global(.iw-app-bar-trailing) {
+      margin-inline-start: auto;
+    }
   }
 
   .brand span {
@@ -88,11 +88,6 @@
     order: 3;
     width: 100%;
     margin-left: 0;
-    gap: 1rem;
     font-size: 0.8rem;
-  }
-
-  .lang-switch {
-    margin-left: auto;
   }
 }

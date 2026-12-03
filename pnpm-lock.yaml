@@ -18,14 +18,14 @@ importers:
         specifier: ^12.9.6
         version: 12.9.6(@inglorious/utils@5.10.0)
       '@inglorious/ui':
-        specifier: ^9.22.0
-        version: 9.22.0(@inglorious/store@12.9.6(@inglorious/utils@5.10.0))(@inglorious/utils@5.10.0)(@inglorious/web@6.32.0(@inglorious/store@12.9.6(@inglorious/utils@5.10.0)))
+        specifier: ^9.22.1
+        version: 9.22.1(@inglorious/store@12.9.6(@inglorious/utils@5.10.0))(@inglorious/utils@5.10.0)(@inglorious/web@6.33.0(@inglorious/store@12.9.6(@inglorious/utils@5.10.0)))
       '@inglorious/utils':
         specifier: ^5.10.0
         version: 5.10.0
       '@inglorious/web':
-        specifier: ^6.32.0
-        version: 6.32.0(@inglorious/store@12.9.6(@inglorious/utils@5.10.0))
+        specifier: ^6.33.0
+        version: 6.33.0(@inglorious/store@12.9.6(@inglorious/utils@5.10.0))
       gray-matter:
         specifier: ^4.0.3
         version: 4.0.3
@@ -862,23 +862,23 @@ packages:
     peerDependencies:
       '@inglorious/utils': ^5.7.0
 
-  '@inglorious/ui@9.22.0':
-    resolution: {integrity: sha512-6SJRwn3wjl9qZ5VwatPIZhC074IIAp/kP8okyILgy+aKkizXtdVj6SijOcE3yK2SQLMHUvGR8vaU4qAKirxk1Q==}
+  '@inglorious/ui@9.22.1':
+    resolution: {integrity: sha512-8iuK1QKVkris3qVdy4bIMvL8tsNQ9+cPJEzM+kICPwvep6wy9Q4nIvM8yjkRhXvzG8S/hPunrgij6KOpaQhHWw==}
     engines: {node: '>= 26'}
     peerDependencies:
       '@inglorious/store': ^12.9.6
       '@inglorious/utils': ^5.10.0
-      '@inglorious/web': ^6.32.0
+      '@inglorious/web': ^6.33.0
 
   '@inglorious/utils@5.10.0':
     resolution: {integrity: sha512-nroxt9fXseWICkl6EzXMZRhwnUmQ9HX2smIBSTx60RZ5EE5tnQXh+gAJc0mxB92ODJkYlrzf5VvLs2QXF8Th3Q==}
     engines: {node: '>= 26'}
 
-  '@inglorious/web@6.32.0':
-    resolution: {integrity: sha512-91N46d4mIvxEAgi5xbRH3E5HlmEfC2enz2yGw0X7TFfdxDJqe+p9F7HDsSqSt2guJuWWwbXy2uzfntI0YNU5Kg==}
+  '@inglorious/web@6.33.0':
+    resolution: {integrity: sha512-vDG77usoUD8exNFV/HUWP4GQSoINSNbugyqNNlXx1/kVkbZ4shJkqkBB2yb9oHoyfg4EDIBVQXY36RCOnbFXqQ==}
     engines: {node: '>= 26'}
     peerDependencies:
-      '@inglorious/store': ^12.9.4
+      '@inglorious/store': ^12.9.6
 
   '@isaacs/cliui@9.0.0':
     resolution: {integrity: sha512-AokJm4tuBHillT+FpMtxQ60n8ObyXBatq7jD2/JA9dxbDDokKQm8KMht5ibGzLVU9IJDIKK4TPKgMHEYMn3lMg==}
@@ -4252,7 +4252,7 @@ snapshots:
 
   '@inglorious/logo@3.0.28(@inglorious/store@12.9.6(@inglorious/utils@5.10.0))':
     dependencies:
-      '@inglorious/web': 6.32.0(@inglorious/store@12.9.6(@inglorious/utils@5.10.0))
+      '@inglorious/web': 6.33.0(@inglorious/store@12.9.6(@inglorious/utils@5.10.0))
     transitivePeerDependencies:
       - '@inglorious/store'
 
@@ -4260,7 +4260,7 @@ snapshots:
     dependencies:
       '@inglorious/store': 12.9.6(@inglorious/utils@5.10.0)
       '@inglorious/utils': 5.10.0
-      '@inglorious/web': 6.32.0(@inglorious/store@12.9.6(@inglorious/utils@5.10.0))
+      '@inglorious/web': 6.33.0(@inglorious/store@12.9.6(@inglorious/utils@5.10.0))
       '@lit-labs/ssr': 4.1.0
       commander: 15.1.0
       connect: 3.7.0(supports-color@7.2.0)
@@ -4296,15 +4296,15 @@ snapshots:
       '@inglorious/utils': 5.10.0
       mutative: 2.0.2
 
-  '@inglorious/ui@9.22.0(@inglorious/store@12.9.6(@inglorious/utils@5.10.0))(@inglorious/utils@5.10.0)(@inglorious/web@6.32.0(@inglorious/store@12.9.6(@inglorious/utils@5.10.0)))':
+  '@inglorious/ui@9.22.1(@inglorious/store@12.9.6(@inglorious/utils@5.10.0))(@inglorious/utils@5.10.0)(@inglorious/web@6.33.0(@inglorious/store@12.9.6(@inglorious/utils@5.10.0)))':
     dependencies:
       '@inglorious/store': 12.9.6(@inglorious/utils@5.10.0)
       '@inglorious/utils': 5.10.0
-      '@inglorious/web': 6.32.0(@inglorious/store@12.9.6(@inglorious/utils@5.10.0))
+      '@inglorious/web': 6.33.0(@inglorious/store@12.9.6(@inglorious/utils@5.10.0))
 
   '@inglorious/utils@5.10.0': {}
 
-  '@inglorious/web@6.32.0(@inglorious/store@12.9.6(@inglorious/utils@5.10.0))':
+  '@inglorious/web@6.33.0(@inglorious/store@12.9.6(@inglorious/utils@5.10.0))':
     dependencies:
       '@inglorious/store': 12.9.6(@inglorious/utils@5.10.0)
       '@inglorious/utils': 5.10.0

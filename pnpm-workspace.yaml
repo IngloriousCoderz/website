@@ -5,5 +5,5 @@ minimumReleaseAgeExclude:
   - "@inglorious/ssx@2.4.0 || 2.5.0 || 2.5.1"
   - "@inglorious/store@12.9.1"
   - "@inglorious/utils@5.4.1 || 5.10.0"
-  - "@inglorious/web@6.31.1"
-  - "@inglorious/ui@9.22.0"
+  - "@inglorious/web@6.31.1 || 6.33.0"
+  - "@inglorious/ui@9.22.0 || 9.22.1"

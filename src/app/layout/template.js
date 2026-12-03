@@ -1,3 +1,4 @@
+import { AppBar, Flex } from "@inglorious/ui"
 import { html, nothing } from "@inglorious/web"
 
 import { forLocale, localize, otherLocale } from "@/common/i18n.js"
@@ -63,42 +64,50 @@ export const template = {
     const labels = forLocale(LABELS, locale)
     const alt = otherLocale(locale)
 
-    return html`
-      <header class=${styles.header}>
-        <a class=${styles.skipLink} href="#content" data-external
+    return AppBar.render({
+      className: styles.header,
+      position: "sticky",
+      isElevated: false,
+      leading: html`<a class=${styles.skipLink} href="#content" data-external
           >${labels.skip}</a
         >
-        <a class=${styles.brand} href=${localize("/", locale)}>
-          <img
-            src="/images/logo.png"
-            alt=""
-            width=${LOGO_SIZE}
-            height=${LOGO_SIZE}
-          />
-          <span>Inglorious Coderz</span>
-        </a>
-
-        <nav class=${styles.nav} aria-label="Main">
-          ${NAV.map((item) =>
+        ${Flex.render({
+          element: "a",
+          className: styles.brand,
+          href: localize("/", locale),
+          align: "center",
+          gap: "sm",
+          children: html`<img
+              src="/images/logo.png"
+              alt=""
+              width=${LOGO_SIZE}
+              height=${LOGO_SIZE}
+            />
+            <span>Inglorious Coderz</span>`,
+        })}`,
+      children: Flex.render({
+        element: "nav",
+        className: styles.nav,
+        "aria-label": "Main",
+        wrap: "wrap",
+        gap: "md",
+        children: html`${NAV.map((item) =>
             this.renderNavItem({
               ...item,
               locale,
               isActive: isActive(path, item.path),
             }),
-          )}
-          <a href="mailto:info@ingloriouscoderz.it">${labels.contact}</a>
-        </nav>
-
-        <a
-          class=${styles.langSwitch}
-          href=${localize(path, alt)}
-          hreflang=${alt}
-          lang=${alt}
-          title=${labels.switchTo}
-          >${alt.toUpperCase()}</a
-        >
-      </header>
-    `
+          )} <a href="mailto:info@ingloriouscoderz.it">${labels.contact}</a>`,
+      }),
+      trailing: html`<a
+        class=${styles.langSwitch}
+        href=${localize(path, alt)}
+        hreflang=${alt}
+        lang=${alt}
+        title=${labels.switchTo}
+        >${alt.toUpperCase()}</a
+      >`,
+    })
   },
 
   renderNavItem({ path, label, locale, isActive }) {

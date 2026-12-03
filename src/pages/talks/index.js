@@ -1,4 +1,4 @@
-import { Badge, Button, Card } from "@inglorious/ui"
+import { Badge, Button, Card, Container, Flex } from "@inglorious/ui"
 import { html, nothing } from "@inglorious/web"
 
 import { Layout } from "@/app/layout/index.js"
@@ -156,57 +156,73 @@ export const Talks = {
         locale,
         path: PATH,
         content: html`
-          <section class="${page.container} ${page.page}">
-            <h1 class=${page.pageTitle}>${c.heading}</h1>
-            <p class=${page.pageIntro}>${c.intro}</p>
+          ${Container.render({
+            element: "section",
+            maxWidth: "xl",
+            className: `${page.section} ${page.page}`,
+            children: html`
+              <h1 class=${page.pageTitle}>${c.heading}</h1>
+              <p class=${page.pageIntro}>${c.intro}</p>
 
-            <ol class=${styles.timeline}>
-              ${TALKS.map(
-                (talk) => html`
-                  <li>
-                    ${Card.render({
-                      isHoverable: true,
-                      title: talk.title,
-                      subtitle: html`${Badge.render({
-                        className: page.badge,
-                        children: forLocale(talk.kind, locale),
+              ${Flex.render({
+                element: "ol",
+                className: styles.timeline,
+                direction: "column",
+                gap: "lg",
+                children: TALKS.map(
+                  (talk) => html`
+                    <li>
+                      ${Card.render({
+                        isHoverable: true,
+                        title: talk.title,
+                        subtitle: html`${Badge.render({
+                          className: page.badge,
+                          children: forLocale(talk.kind, locale),
+                        })}
+                        ${talk.event} · ${talk.year}`,
+                        children: html`<p>${forLocale(talk.text, locale)}</p>`,
+                        footer: Flex.render({
+                          wrap: "wrap",
+                          gap: "md",
+                          children: talk.links.map(
+                            (link) => html`
+                              <a
+                                href=${link.isInternal ? localize(link.href, locale) : link.href}
+                                target=${link.isInternal ? nothing : "_blank"}
+                                rel=${link.isInternal ? nothing : "noopener"}
+                                >${forLocale(link.label, locale)} →</a
+                              >
+                            `,
+                          ),
+                        }),
                       })}
-                      ${talk.event} · ${talk.year}`,
-                      children: html`<p>${forLocale(talk.text, locale)}</p>`,
-                      footer: talk.links.map(
-                        (link) => html`
-                          <a
-                            href=${link.isInternal ? localize(link.href, locale) : link.href}
-                            target=${link.isInternal ? nothing : "_blank"}
-                            rel=${link.isInternal ? nothing : "noopener"}
-                            >${forLocale(link.label, locale)} →</a
-                          >
-                        `,
-                      ),
-                    })}
-                  </li>
-                `,
-              )}
-            </ol>
-
-            ${Card.render({
-              className: page.techBadge,
-              title: c.trainingTitle,
-              children: html`<p>${c.training}</p>`,
-            })}
-          </section>
+                    </li>
+                  `,
+                ),
+              })}
+              ${Card.render({
+                className: page.techBadge,
+                title: c.trainingTitle,
+                children: html`<p>${c.training}</p>`,
+              })}
+            `,
+          })}
 
           <section class=${page.cta}>
-            <div class=${page.container}>
-              <p class=${page.ctaText}>${c.ctaText}</p>
-              ${Button.render({
-                href: "mailto:info@ingloriouscoderz.it",
-                color: "primary",
-                size: "lg",
-                className: page.ctaButton,
-                children: c.ctaButton,
-              })}
-            </div>
+            ${Container.render({
+              maxWidth: "xl",
+              className: page.section,
+              children: html`
+                <p class=${page.ctaText}>${c.ctaText}</p>
+                ${Button.render({
+                  href: "mailto:info@ingloriouscoderz.it",
+                  color: "primary",
+                  size: "lg",
+                  className: page.ctaButton,
+                  children: c.ctaButton,
+                })}
+              `,
+            })}
           </section>
         `,
       },

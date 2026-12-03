@@ -2,7 +2,7 @@ import "highlight.js/styles/atom-one-dark.min.css"
 import "katex/dist/katex.min.css"
 
 import { handleRequest } from "@inglorious/store/async"
-import { Badge } from "@inglorious/ui"
+import { Badge, Container } from "@inglorious/ui"
 import { html } from "@inglorious/web"
 import { unsafeHTML } from "@inglorious/web/directives/unsafe-html"
 import { when } from "@inglorious/web/directives/when"
@@ -78,9 +78,14 @@ export const Post = {
           post,
           () => this.renderPost({ post, locale, c }),
           () =>
-            html`<section class="${page.container} ${page.page}">
-              <p>${entity.status === "error" ? c.error : c.loading}</p>
-            </section>`,
+            Container.render({
+              element: "section",
+              maxWidth: "xl",
+              className: `${page.section} ${page.page}`,
+              children: html`
+                <p>${entity.status === "error" ? c.error : c.loading}</p>
+              `,
+            }),
         ),
       },
       api,
@@ -92,52 +97,59 @@ export const Post = {
     const isTranslation = post.original && post.original !== locale
 
     return html`
-      <article class="${page.container} ${page.page} ${styles.post}">
-        <p class=${styles.breadcrumb}>
-          <a href=${localize("/blog", locale)}>← ${c.back}</a>
-        </p>
-
-        <header class=${styles.header}>
-          ${when(
-            post.topic,
-            () =>
-              html`<p class=${page.cardMeta}>
-                ${Badge.render({
-                  className: page.badge,
-                  children: forLocale(TOPICS[post.topic], locale),
-                })}
-              </p>`,
-          )}
-          <h1 class=${page.pageTitle}>${post.title}</h1>
-          <p class=${page.pageIntro}>${post.description}</p>
-          <p class=${page.cardMeta}>
-            <time datetime=${post.date}>${formatDate(post.date, locale)}</time>
-            · ${c.by} ${post.author}
+      ${Container.render({
+        element: "article",
+        maxWidth: "md",
+        className: `${page.section} ${page.page}`,
+        children: html`
+          <p class=${styles.breadcrumb}>
+            <a href=${localize("/blog", locale)}>← ${c.back}</a>
           </p>
-          ${when(
-            isTranslation,
-            () =>
-              html`<p class=${styles.translationNote}>
-                ${c.translated}
-                <a
-                  href=${localize(path, post.original)}
-                  hreflang=${post.original}
-                  >${c.original} →</a
-                >
-              </p>`,
-          )}
-        </header>
 
-        <div class=${styles.body}>${unsafeHTML(post.html)}</div>
+          <header class=${styles.header}>
+            ${when(
+              post.topic,
+              () =>
+                html`<p class=${page.cardMeta}>
+                  ${Badge.render({
+                    className: page.badge,
+                    children: forLocale(TOPICS[post.topic], locale),
+                  })}
+                </p>`,
+            )}
+            <h1 class=${page.pageTitle}>${post.title}</h1>
+            <p class=${page.pageIntro}>${post.description}</p>
+            <p class=${page.cardMeta}>
+              <time datetime=${post.date}
+                >${formatDate(post.date, locale)}</time
+              >
+              · ${c.by} ${post.author}
+            </p>
+            ${when(
+              isTranslation,
+              () =>
+                html`<p class=${styles.translationNote}>
+                  ${c.translated}
+                  <a
+                    href=${localize(path, post.original)}
+                    hreflang=${post.original}
+                    >${c.original} →</a
+                  >
+                </p>`,
+            )}
+          </header>
 
-        <footer class=${styles.footer}>
-          <p>
-            ${c.contact}
-            <a href="mailto:info@ingloriouscoderz.it">${c.contactLink}</a> ·
-            <a href=${localize("/blog", locale)}>${c.back} →</a>
-          </p>
-        </footer>
-      </article>
+          <div class=${styles.body}>${unsafeHTML(post.html)}</div>
+
+          <footer class=${styles.footer}>
+            <p>
+              ${c.contact}
+              <a href="mailto:info@ingloriouscoderz.it">${c.contactLink}</a> ·
+              <a href=${localize("/blog", locale)}>${c.back} →</a>
+            </p>
+          </footer>
+        `,
+      })}
     `
   },
 }

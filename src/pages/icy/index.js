@@ -1,7 +1,7 @@
 import "@inglorious/logo/style.css"
 
 import { Logo } from "@inglorious/logo"
-import { Card, Select, Switch } from "@inglorious/ui"
+import { Card, Container, Flex, Select, Switch } from "@inglorious/ui"
 import { html } from "@inglorious/web"
 
 import { Layout } from "@/app/layout/index.js"
@@ -86,58 +86,75 @@ export const Icy = {
         locale,
         path: PATH,
         content: html`
-          <section class="${page.container} ${page.page}">
-            <h1 class=${page.pageTitle}>${c.heading}</h1>
-            ${c.intro.map((p) => html`<p class=${page.pageIntro}>${p}</p>`)}
+          ${Container.render({
+            element: "section",
+            maxWidth: "xl",
+            className: `${page.section} ${page.page}`,
+            children: html`
+              <h1 class=${page.pageTitle}>${c.heading}</h1>
+              ${c.intro.map((p) => html`<p class=${page.pageIntro}>${p}</p>`)}
+              ${Flex.render({
+                className: styles.icy,
+                wrap: "wrap",
+                align: "center",
+                gap: "xl",
+                children: html`${Card.render({
+                  className: styles.controls,
+                  children: html`
+                    <form @submit=${(event) => event.preventDefault()}>
+                      <p class=${styles.name}>${c.yourOwn} ${name}</p>
+                      <p>${c.hint}</p>
 
-            <div class=${styles.icy}>
-              ${Card.render({
-                children: html`
-                  <form @submit=${(event) => event.preventDefault()}>
-                    <p class=${styles.name}>${c.yourOwn} ${name}</p>
-                    <p>${c.hint}</p>
+                      ${[c.left, c.right].map(
+                        (legend, index) => html`
+                          ${Flex.render({
+                            element: "fieldset",
+                            className: styles.face,
+                            direction: "column",
+                            gap: "md",
+                            children: html`<legend>${legend}</legend>
+                              ${Select.render({
+                                id: `face-${index}-image`,
+                                label: c.letter,
+                                options: LETTERS,
+                                value: faces[index].image,
+                                onChange: change(index, "image"),
+                              })}
+                              ${Switch.render({
+                                label: c.reverse,
+                                isChecked: faces[index].reverse,
+                                onChange: change(index, "reverse"),
+                              })}
+                              ${Switch.render({
+                                label: c.eye,
+                                isChecked: faces[index].eye,
+                                onChange: change(index, "eye"),
+                              })}`,
+                          })}
+                        `,
+                      )}
 
-                    ${[c.left, c.right].map(
-                      (legend, index) => html`
-                        <fieldset>
-                          <legend>${legend}</legend>
-                          ${Select.render({
-                            id: `face-${index}-image`,
-                            label: c.letter,
-                            options: LETTERS,
-                            value: faces[index].image,
-                            onChange: change(index, "image"),
-                          })}
-                          ${Switch.render({
-                            label: c.reverse,
-                            isChecked: faces[index].reverse,
-                            onChange: change(index, "reverse"),
-                          })}
-                          ${Switch.render({
-                            label: c.eye,
-                            isChecked: faces[index].eye,
-                            onChange: change(index, "eye"),
-                          })}
-                        </fieldset>
-                      `,
-                    )}
-
-                    <p class=${page.cardMeta}>
-                      ${c.builtWith}
-                      <a
-                        href="https://www.npmjs.com/package/@inglorious/logo"
-                        target="_blank"
-                        rel="noopener"
-                        >@inglorious/logo</a
-                      >
-                    </p>
-                  </form>
-                `,
+                      <p class=${page.cardMeta}>
+                        ${c.builtWith}
+                        <a
+                          href="https://www.npmjs.com/package/@inglorious/logo"
+                          target="_blank"
+                          rel="noopener"
+                          >@inglorious/logo</a
+                        >
+                      </p>
+                    </form>
+                  `,
+                })}
+                ${Flex.render({
+                  className: styles.stage,
+                  justify: "center",
+                  align: "center",
+                  children: Logo.render(entity),
+                })}`,
               })}
-
-              <div class=${styles.stage}>${Logo.render(entity)}</div>
-            </div>
-          </section>
+            `,
+          })}
         `,
       },
       api,

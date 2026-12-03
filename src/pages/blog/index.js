@@ -1,4 +1,4 @@
-import { Card } from "@inglorious/ui"
+import { Card, Container, Flex } from "@inglorious/ui"
 import { html } from "@inglorious/web"
 
 import { Layout } from "@/app/layout/index.js"
@@ -45,42 +45,51 @@ export const Blog = {
         locale,
         path: PATH,
         content: html`
-          <section class="${page.container} ${page.page}">
-            <h1 class=${page.pageTitle}>${c.heading}</h1>
-            <p class=${page.pageIntro}>${c.intro}</p>
+          ${Container.render({
+            element: "section",
+            maxWidth: "xl",
+            className: `${page.section} ${page.page}`,
+            children: html`
+              <h1 class=${page.pageTitle}>${c.heading}</h1>
+              <p class=${page.pageIntro}>${c.intro}</p>
 
-            ${topics.map(
-              (topic) => html`
-                <h2 class=${styles.topicTitle}>
-                  ${forLocale(TOPICS[topic], locale)}
-                </h2>
-                <ul class=${styles.postList}>
-                  ${posts
-                    .filter((post) => post.topic === topic)
-                    .map(
-                      (post) => html`
-                        <li>
-                          ${Card.render({
-                            isHoverable: true,
-                            title: html`<a
-                              href=${localize(`/blog/${post.slug}`, locale)}
-                              >${post.title}</a
-                            >`,
-                            children: html`<p>${post.description}</p>`,
-                            footer: html`<p class=${page.cardMeta}>
-                              <time datetime=${post.date}
-                                >${formatDate(post.date, locale)}</time
-                              >
-                              · ${c.by} ${post.author}
-                            </p>`,
-                          })}
-                        </li>
-                      `,
-                    )}
-                </ul>
-              `,
-            )}
-          </section>
+              ${topics.map(
+                (topic) => html`
+                  <h2 class=${styles.topicTitle}>
+                    ${forLocale(TOPICS[topic], locale)}
+                  </h2>
+                  ${Flex.render({
+                    element: "ul",
+                    className: styles.postList,
+                    direction: "column",
+                    gap: "lg",
+                    children: posts
+                      .filter((post) => post.topic === topic)
+                      .map(
+                        (post) => html`
+                          <li>
+                            ${Card.render({
+                              isHoverable: true,
+                              title: html`<a
+                                href=${localize(`/blog/${post.slug}`, locale)}
+                                >${post.title}</a
+                              >`,
+                              children: html`<p>${post.description}</p>`,
+                              footer: html`<p class=${page.cardMeta}>
+                                <time datetime=${post.date}
+                                  >${formatDate(post.date, locale)}</time
+                                >
+                                · ${c.by} ${post.author}
+                              </p>`,
+                            })}
+                          </li>
+                        `,
+                      ),
+                  })}
+                `,
+              )}
+            `,
+          })}
         `,
       },
       api,

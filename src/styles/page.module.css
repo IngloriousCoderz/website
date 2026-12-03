@@ -1,8 +1,6 @@
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
+/* A section of a page, on Inglorious UI's Container. */
+.section {
   margin-bottom: 6rem;
-  padding: 0 20px;
 
   h2 {
     font-family: "Orbitron";
@@ -15,7 +13,8 @@
   }
 }
 
-.page {
+/* Two classes to outweigh the Container's padding. */
+.page:global(.iw-container) {
   padding-top: 4rem;
 
   h2 {
@@ -45,12 +44,6 @@
   font-size: 1.1rem;
 }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
-  gap: 2rem;
-}
-
 /* Variations of Inglorious UI's Card and Badge: see styles/theme.css. */
 
 .highlight {
@@ -63,22 +56,10 @@
   color: var(--title-color);
 }
 
-.card-cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
 .badge:global(.iw-badge) {
   --iw-badge-accent: var(--heading-color);
   --iw-badge-on-accent: var(--dark-bg);
   margin-right: 0.25rem;
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
 }
 
 .tag:global(.iw-badge) {

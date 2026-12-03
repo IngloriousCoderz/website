@@ -1,4 +1,4 @@
-import { Button } from "@inglorious/ui"
+import { Button, Container } from "@inglorious/ui"
 import { html } from "@inglorious/web"
 
 import { Layout } from "@/app/layout/index.js"
@@ -335,23 +335,28 @@ export const Privacy = {
         locale,
         path: PATH,
         content: html`
-          <article class="${page.container} ${page.page} ${styles.legal}">
-            <h1 class=${page.pageTitle}>${c.heading}</h1>
-            <p class=${page.pageIntro}>
-              ${c.updated}:
-              <time datetime=${UPDATED}>${formatDate(UPDATED, locale)}</time>
-            </p>
-            ${c.body(open)}
-            <div class=${page.cta}>
-              ${Button.render({
-                color: "primary",
-                size: "lg",
-                className: page.ctaButton,
-                children: c.preferences,
-                onClick: open,
-              })}
-            </div>
-          </article>
+          ${Container.render({
+            element: "article",
+            maxWidth: "md",
+            className: `${page.section} ${page.page} ${styles.legal}`,
+            children: html`
+              <h1 class=${page.pageTitle}>${c.heading}</h1>
+              <p class=${page.pageIntro}>
+                ${c.updated}:
+                <time datetime=${UPDATED}>${formatDate(UPDATED, locale)}</time>
+              </p>
+              ${c.body(open)}
+              <div class=${page.cta}>
+                ${Button.render({
+                  color: "primary",
+                  size: "lg",
+                  className: page.ctaButton,
+                  children: c.preferences,
+                  onClick: open,
+                })}
+              </div>
+            `,
+          })}
         `,
       },
       api,

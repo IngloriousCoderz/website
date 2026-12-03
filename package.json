@@ -17,9 +17,9 @@
     "@inglorious/logo": "^3.0.28",
     "@inglorious/ssx": "^2.5.1",
     "@inglorious/store": "^12.9.6",
-    "@inglorious/ui": "^9.22.0",
+    "@inglorious/ui": "^9.22.1",
     "@inglorious/utils": "^5.10.0",
-    "@inglorious/web": "^6.32.0",
+    "@inglorious/web": "^6.33.0",
     "gray-matter": "^4.0.3",
     "highlight.js": "^11.12.0",
     "katex": "^0.19.1"

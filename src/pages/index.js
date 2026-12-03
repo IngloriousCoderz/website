@@ -1,8 +1,7 @@
 import "@inglorious/logo/style.css"
 
-import { Button, Card } from "@inglorious/ui"
+import { Button, Card, Container, Flex, Grid } from "@inglorious/ui"
 import { html } from "@inglorious/web"
-import { classMap } from "@inglorious/web/directives/class-map"
 import { when } from "@inglorious/web/directives/when"
 
 import { Layout } from "@/app/layout/index.js"
@@ -356,194 +355,260 @@ export const Landing = {
         locale,
         path: PATH,
         content: html`
-          <main class=${styles.heroSection}>
-            <section class=${styles.logo}>${api.render("logo")}</section>
-
-            <section class=${styles.hero}>
-              <h1><span>INGLORIOUS</span> <span>CODERZ</span></h1>
-              <p class=${styles.tagline}>${c.tagline}</p>
-              <p class=${styles.subtitle}>${c.subtitle}</p>
-            </section>
-          </main>
-
-          <section class=${page.container}>
-            <h2>${c.trustedBy}</h2>
-            <div class=${styles.clients}>
-              ${FEATURED_CLIENTS.map((client) => this.renderClient(client, true))}
-            </div>
-            <div class=${styles.clients}>
-              ${CLIENTS.map((client) => this.renderClient(client))}
-            </div>
-            <p class=${page.sectionCta}>
-              <a href=${localize("/work", locale)}>${c.caseStudies} →</a>
-            </p>
-          </section>
-
-          <section class=${page.container}>
-            <h2>${c.way}</h2>
-            <p class=${styles.quote}>
-              ${c.quote.map(
-                (line, i) => html`${when(i, () => html`<br />`)}${line}`,
-              )}
-            </p>
-            <div class=${styles.principles}>
-              ${c.principles.map(
-                ([title, text]) => html`
-                  <div class=${styles.principle}>
-                    <h3>${title}</h3>
-                    <p>${text}</p>
-                  </div>
-                `,
-              )}
-            </div>
-          </section>
-
-          <section class=${page.container}>
-            <h2>${c.whatWeDo}</h2>
-            <div class=${styles.services}>
-              ${c.services.map(
-                ([title, text]) => html`
-                  <div class=${styles.service}>
-                    <h3>${title}</h3>
-                    <p>${text}</p>
-                  </div>
-                `,
-              )}
-            </div>
-            ${Card.render({
-              className: page.techBadge,
-              children: html`
-                <p>
-                  ${c.badge(
-                    html`<a
-                      href="https://inglorious.dev/web/"
-                      target="_blank"
-                      rel="noopener"
-                      >Inglorious Web</a
-                    >`,
-                    html`<a
-                      href="https://inglorious.dev/ssx/"
-                      target="_blank"
-                      rel="noopener"
-                      >Inglorious SSX</a
-                    >`,
-                    html`<a
-                      href="https://inglorious.dev/ui/"
-                      target="_blank"
-                      rel="noopener"
-                      >Inglorious UI</a
-                    >`,
-                  )}
-                </p>
-              `,
+          ${Flex.render({
+            element: "main",
+            className: styles.heroSection,
+            direction: "column",
+            justify: "evenly",
+            children: html`${Flex.render({
+              element: "section",
+              justify: "center",
+              children: api.render("logo"),
             })}
-          </section>
-
-          <section class=${page.container} id="founder">
-            <h2>${c.founder}</h2>
-            <div class=${styles.founder}>
-              <div class=${styles.founderText}>
-                ${c.founderText.map((p) => html`<p>${p}</p>`)}
-              </div>
-              <ul class=${styles.founderLinks}>
-                ${c.founderLinks.map(
-                  ([path, label]) =>
-                    html`<li>
-                      <a href=${localize(path, locale)}>${label} →</a>
-                    </li>`,
+            ${Flex.render({
+              element: "section",
+              className: styles.hero,
+              direction: "column",
+              justify: "center",
+              align: "center",
+              children: html`<h1>
+                  <span>INGLORIOUS</span> <span>CODERZ</span>
+                </h1>
+                <p class=${styles.tagline}>${c.tagline}</p>
+                <p class=${styles.subtitle}>${c.subtitle}</p>`,
+            })}`,
+          })}
+          ${Container.render({
+            element: "section",
+            maxWidth: "xl",
+            className: page.section,
+            children: html`
+              <h2>${c.trustedBy}</h2>
+              ${this.renderClients(FEATURED_CLIENTS, true)}
+              ${this.renderClients(CLIENTS)}
+              <p class=${page.sectionCta}>
+                <a href=${localize("/work", locale)}>${c.caseStudies} →</a>
+              </p>
+            `,
+          })}
+          ${Container.render({
+            element: "section",
+            maxWidth: "xl",
+            className: page.section,
+            children: html`
+              <h2>${c.way}</h2>
+              <p class=${styles.quote}>
+                ${c.quote.map(
+                  (line, i) => html`${when(i, () => html`<br />`)}${line}`,
                 )}
-              </ul>
-            </div>
-          </section>
-
-          <section class=${page.container}>
-            <h2>${c.saying}</h2>
-            <div class=${styles.testimonials}>
-              ${TESTIMONIALS.map(
-                ({ author, role, href, quote }) => html`
-                  <blockquote class=${styles.testimonial}>
-                    <p>${forLocale(quote, locale)}</p>
-                    <footer>
-                      —
-                      ${when(
-                        href,
-                        () =>
-                          html`<a href=${href} target="_blank" rel="noopener"
-                            >${author}</a
-                          >`,
-                        () => author,
-                      )},
-                      ${role}
-                    </footer>
-                  </blockquote>
+              </p>
+              ${Grid.render({
+                minColumnWidth: "300px",
+                gap: "xl",
+                children: c.principles.map(([title, text]) =>
+                  Card.render({
+                    element: "div",
+                    className: styles.principle,
+                    isHoverable: true,
+                    title,
+                    children: html`<p>${text}</p>`,
+                  }),
+                ),
+              })}
+            `,
+          })}
+          ${Container.render({
+            element: "section",
+            maxWidth: "xl",
+            className: page.section,
+            children: html`
+              <h2>${c.whatWeDo}</h2>
+              ${Grid.render({
+                className: styles.services,
+                minColumnWidth: "16rem",
+                gap: "xl",
+                children: c.services.map(([title, text]) =>
+                  Card.render({
+                    element: "div",
+                    className: styles.service,
+                    isHoverable: true,
+                    title,
+                    children: html`<p>${text}</p>`,
+                  }),
+                ),
+              })}
+              ${Card.render({
+                className: page.techBadge,
+                children: html`
+                  <p>
+                    ${c.badge(
+                      html`<a
+                        href="https://inglorious.dev/web/"
+                        target="_blank"
+                        rel="noopener"
+                        >Inglorious Web</a
+                      >`,
+                      html`<a
+                        href="https://inglorious.dev/ssx/"
+                        target="_blank"
+                        rel="noopener"
+                        >Inglorious SSX</a
+                      >`,
+                      html`<a
+                        href="https://inglorious.dev/ui/"
+                        target="_blank"
+                        rel="noopener"
+                        >Inglorious UI</a
+                      >`,
+                    )}
+                  </p>
                 `,
-              )}
-            </div>
-          </section>
-
-          <section class=${page.container}>
-            <h2>${c.beyond}</h2>
-            <div class=${page.cards}>
-              ${Card.render({
-                isHoverable: true,
-                title: c.latest,
-                children: html`<ul class=${styles.latest}>
-                  ${posts.map(
-                    (post) => html`
-                      <li>
-                        <a href=${localize(`/blog/${post.slug}`, locale)}
-                          >${post.title}</a
-                        >
-                        <time datetime=${post.date}
-                          >${formatDate(post.date, locale)}</time
-                        >
-                      </li>
-                    `,
-                  )}
-                </ul>`,
-                footer: html`<a href=${localize("/blog", locale)}
-                  >${c.allPosts} →</a
-                >`,
               })}
+            `,
+          })}
+          ${Container.render({
+            element: "section",
+            maxWidth: "xl",
+            id: "founder",
+            className: page.section,
+            children: html`
+              <h2>${c.founder}</h2>
               ${Card.render({
-                isHoverable: true,
-                title: c.talksTitle,
-                children: html`<p>${c.talksText}</p>`,
-                footer: html`<a href=${localize("/talks", locale)}
-                  >${c.talksCta} →</a
-                >`,
+                element: "div",
+                className: styles.founder,
+                children: Flex.render({
+                  wrap: "wrap",
+                  align: "center",
+                  gap: "xl",
+                  children: html`<div class=${styles.founderText}>
+                      ${c.founderText.map((p) => html`<p>${p}</p>`)}
+                    </div>
+                    ${Flex.render({
+                      element: "ul",
+                      className: styles.founderLinks,
+                      direction: "column",
+                      gap: "md",
+                      children: c.founderLinks.map(
+                        ([path, label]) =>
+                          html`<li>
+                            <a href=${localize(path, locale)}>${label} →</a>
+                          </li>`,
+                      ),
+                    })}`,
+                }),
               })}
-              ${Card.render({
-                isHoverable: true,
-                className: page.highlight,
-                title: c.communityTitle,
-                children: html`<p>${c.communityText}</p>`,
-                footer: html`<a href=${localize("/community", locale)}
-                  >${c.communityCta} →</a
-                >`,
+            `,
+          })}
+          ${Container.render({
+            element: "section",
+            maxWidth: "xl",
+            className: page.section,
+            children: html`
+              <h2>${c.saying}</h2>
+              ${Grid.render({
+                minColumnWidth: "18rem",
+                gap: "xl",
+                children: TESTIMONIALS.map(({ author, role, href, quote }) =>
+                  Card.render({
+                    className: styles.testimonial,
+                    children: html`<blockquote>
+                      <p>${forLocale(quote, locale)}</p>
+                      <footer>
+                        —
+                        ${when(
+                          href,
+                          () =>
+                            html`<a href=${href} target="_blank" rel="noopener"
+                              >${author}</a
+                            >`,
+                          () => author,
+                        )},
+                        ${role}
+                      </footer>
+                    </blockquote>`,
+                  }),
+                ),
               })}
-            </div>
-          </section>
+            `,
+          })}
+          ${Container.render({
+            element: "section",
+            maxWidth: "xl",
+            className: page.section,
+            children: html`
+              <h2>${c.beyond}</h2>
+              ${Grid.render({
+                minColumnWidth: "20rem",
+                gap: "xl",
+                children: html`${Card.render({
+                  isHoverable: true,
+                  title: c.latest,
+                  children: Flex.render({
+                    element: "ul",
+                    className: styles.latest,
+                    direction: "column",
+                    gap: "md",
+                    children: posts.map(
+                      (post) => html`
+                        <li>
+                          <a href=${localize(`/blog/${post.slug}`, locale)}
+                            >${post.title}</a
+                          >
+                          <time datetime=${post.date}
+                            >${formatDate(post.date, locale)}</time
+                          >
+                        </li>
+                      `,
+                    ),
+                  }),
+                  footer: html`<a href=${localize("/blog", locale)}
+                    >${c.allPosts} →</a
+                  >`,
+                })}
+                ${Card.render({
+                  isHoverable: true,
+                  title: c.talksTitle,
+                  children: html`<p>${c.talksText}</p>`,
+                  footer: html`<a href=${localize("/talks", locale)}
+                    >${c.talksCta} →</a
+                  >`,
+                })}
+                ${Card.render({
+                  isHoverable: true,
+                  className: page.highlight,
+                  title: c.communityTitle,
+                  children: html`<p>${c.communityText}</p>`,
+                  footer: html`<a href=${localize("/community", locale)}
+                    >${c.communityCta} →</a
+                  >`,
+                })}`,
+              })}
+            `,
+          })}
 
           <section class=${page.cta}>
-            <div class=${page.container}>
-              <h2>${c.ctaTitle}</h2>
-              ${Button.render({
-                href: "mailto:info@ingloriouscoderz.it",
-                color: "primary",
-                size: "lg",
-                className: page.ctaButton,
-                children: c.ctaButton,
-              })}
-              <div class=${styles.contactInfo}>
-                <p>${c.based}</p>
-                <p>
-                  <a href="mailto:info@ingloriouscoderz.it"
-                    >info@ingloriouscoderz.it</a
-                  >
-                </p>
-              </div>
-            </div>
+            ${Container.render({
+              maxWidth: "xl",
+              className: page.section,
+              children: html`
+                <h2>${c.ctaTitle}</h2>
+                ${Button.render({
+                  href: "mailto:info@ingloriouscoderz.it",
+                  color: "primary",
+                  size: "lg",
+                  className: page.ctaButton,
+                  children: c.ctaButton,
+                })}
+                <div class=${styles.contactInfo}>
+                  <p>${c.based}</p>
+                  <p>
+                    <a href="mailto:info@ingloriouscoderz.it"
+                      >info@ingloriouscoderz.it</a
+                    >
+                  </p>
+                </div>
+              `,
+            })}
           </section>
         `,
       },
@@ -551,26 +616,36 @@ export const Landing = {
     )
   },
 
+  renderClients(clients, isFeatured = false) {
+    return Flex.render({
+      className: styles.clients,
+      wrap: "wrap",
+      justify: "center",
+      gap: "xl",
+      children: clients.map((client) => this.renderClient(client, isFeatured)),
+    })
+  },
+
   renderClient({ name, href, logo }, isFeatured = false) {
-    return html`
-      <a
-        class=${classMap({
-          [styles.client]: true,
-          [styles.featured]: isFeatured,
-        })}
-        href=${href}
-        target="_blank"
-        rel="noopener"
-      >
-        <img
-          alt=${name}
-          src=${logo}
-          width=${CLIENT_LOGO_SIZE}
-          height=${CLIENT_LOGO_SIZE}
-          loading="lazy"
-        />
-      </a>
-    `
+    return Flex.render({
+      element: "a",
+      className: isFeatured
+        ? `${styles.client} ${styles.featured}`
+        : styles.client,
+      href,
+      target: "_blank",
+      rel: "noopener",
+      justify: "center",
+      align: "center",
+      padding: "md",
+      children: html`<img
+        alt=${name}
+        src=${logo}
+        width=${CLIENT_LOGO_SIZE}
+        height=${CLIENT_LOGO_SIZE}
+        loading="lazy"
+      />`,
+    })
   },
 }
 
