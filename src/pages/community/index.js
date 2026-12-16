@@ -85,10 +85,14 @@ const COPY = {
     hackathons: "Hackathons",
     hackathonText:
       "Small teams of 2–4, open to every experience level, one creative challenge and a few hours to explore new tools. Participants vote for the People's Choice Award; the Founder's Choice project is picked by Antony and featured right here, and winners can book a one-on-one tech coaching session.",
-    poweredBy: "Powered by Inglorious Forge · organized by",
+    poweredBy: "Powered by",
+    organizedBy: "organized by",
     announcement: "Announcement",
     founderChoice: "Founder's Choice",
     tbd: "To be announced after the event. Stay tuned!",
+    peoplesChoice: "People's Choice",
+    honorableMentions: "Honorable mentions",
+    by: "by",
     initiatives: "Giving Back",
   },
   it: {
@@ -101,10 +105,14 @@ const COPY = {
     hackathons: "Hackathon",
     hackathonText:
       "Piccoli team da 2 a 4 persone, aperti a ogni livello di esperienza, una sfida creativa e qualche ora per esplorare nuovi strumenti. I partecipanti votano il People's Choice Award; il progetto Founder's Choice viene scelto da Antony e presentato proprio qui, e i vincitori possono prenotare una sessione individuale di tech coaching.",
-    poweredBy: "Powered by Inglorious Forge · organizzato da",
+    poweredBy: "Powered by",
+    organizedBy: "organizzato da",
     announcement: "Annuncio",
     founderChoice: "Founder's Choice",
     tbd: "Sarà annunciato dopo l'evento. Restate sintonizzati!",
+    peoplesChoice: "People's Choice",
+    honorableMentions: "Menzioni d'onore",
+    by: "di",
     initiatives: "Restituire",
   },
 }
@@ -140,7 +148,8 @@ export const Community = {
                   children: html`
                     <p>${c.hackathonText}</p>
                     <p class=${page.cardMeta}>
-                      ${c.poweredBy} ${event.organizer} ·
+                      ${c.poweredBy} ${this.renderCredit(event.poweredBy)} ·
+                      ${c.organizedBy} ${this.renderCredit(event.organizer)} ·
                       <a
                         href=${event.announcement}
                         target="_blank"
@@ -157,6 +166,47 @@ export const Community = {
                         () => html`<p>${c.tbd}</p>`,
                       )}
                     </div>
+
+                    ${when(
+                      event.peoplesChoice,
+                      () =>
+                        html`<div class=${styles.awards}>
+                          <h4>🗳️ ${c.peoplesChoice}</h4>
+                          <p>${this.renderEntry(event.peoplesChoice, c)}</p>
+                        </div>`,
+                    )}
+                    ${when(
+                      event.honorableMentions?.length,
+                      () =>
+                        html`<div class=${styles.awards}>
+                          <h4>🎖️ ${c.honorableMentions}</h4>
+                          <ul>
+                            ${event.honorableMentions.map(
+                              (entry) =>
+                                html`<li>
+                                  ${this.renderEntry(entry, c)}${when(
+                                    entry.reason,
+                                    () =>
+                                      html`, ${forLocale(entry.reason, locale)}`,
+                                  )}${when(
+                                    entry.links?.length,
+                                    () =>
+                                      html` ·
+                                      ${entry.links.map(
+                                        (link, i) =>
+                                          html`${i ? " · " : ""}<a
+                                              href=${link.href}
+                                              target="_blank"
+                                              rel="noopener"
+                                              >${link.label} →</a
+                                            >`,
+                                      )}`,
+                                  )}
+                                </li>`,
+                            )}
+                          </ul>
+                        </div>`,
+                    )}
                   `,
                 }),
               )}
@@ -185,17 +235,56 @@ export const Community = {
     )
   },
 
-  renderWinner({ project, team = [], description, links = [] }, locale) {
+  renderWinner(
+    { project, teamName, team = [], description, links = [], images = [] },
+    locale,
+  ) {
     return html`
       <p>
         <strong>${project}</strong>${when(
-          team.length,
-          () => html` — ${team.join(", ")}`,
-        )}
+          teamName,
+          () =>
+            html` ${forLocale({ en: "by", it: "di" }, locale)}
+              <em>${teamName}</em>`,
+        )}${when(team.length, () => html` (${team.join(", ")})`)}
       </p>
       ${when(description, () => html`<p>${forLocale(description, locale)}</p>`)}
+      ${when(
+        images.length,
+        () =>
+          html`<div class=${styles.gallery}>
+            ${images.map(
+              (image) =>
+                html`<a href=${image.src} target="_blank" rel="noopener"
+                  ><img
+                    src=${image.src}
+                    alt=${forLocale(image.alt, locale)}
+                    loading="lazy"
+                    width="1600"
+                    height="1200"
+                /></a>`,
+            )}
+          </div>`,
+      )}
       ${when(links.length, () => this.renderLinks(links))}
     `
+  },
+
+  renderCredit({ name, href }) {
+    return html`<a
+      class=${styles.credit}
+      href=${href}
+      target="_blank"
+      rel="noopener"
+      >${name}</a
+    >`
+  },
+
+  renderEntry({ project, teamName }, c) {
+    return html`<strong>${project}</strong>${when(
+        teamName,
+        () => html` ${c.by} <em>${teamName}</em>`,
+      )}`
   },
 
   renderLinks(links) {
